@@ -33,7 +33,8 @@ function alertasStock(){
     if(v==null)return;
     const c7=p.filter(r=>r.sitio===s.id&&new Date(r.f).getTime()>=h7).reduce((a,r)=>a+r.l,0)/7;
     const d=c7>0?Math.floor(v/c7):null;
-    if(v<=0)out.push({c:'#c62828',t:`${s.nombre}: la cisterna está en 0 L.`});
+    if(v<0)out.push({c:'#c62828',t:`${s.nombre}: el stock figura en ${litros(v)}. Se cargó más gasoil del que se registró como ingreso: cargá los ingresos que faltan o usá Fijar stock en Datos con el nivel real.`});
+    else if(v===0)out.push({c:'#c62828',t:`${s.nombre}: la cisterna está en 0 L.`});
     else if(v<u)out.push({c:'#e65100',t:`${s.nombre}: quedan ${litros(v)}${d!=null?', alcanza unos '+d+' días al ritmo de la última semana':''}.`});
   });
   return out;
@@ -54,3 +55,4 @@ function pintar(){
 const _rr=renderRes;
 renderRes=function(){_rr();try{pintar()}catch(e){}};
 })();
+  
