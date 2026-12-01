@@ -43,6 +43,7 @@ function retorno(id){
   let n=0;
   const paso=async()=>{
     if(typeof sb==='undefined'){setTimeout(paso,500);return}
+    if(n%2===0){try{await sb.functions.invoke('swift-responder',{body:{pedido:id}})}catch(e){}}
     let r=null,fallo=false;
     try{const x=await sb.rpc('estado_pedido',{p_id:id});if(x.error)fallo=true;else r=x.data&&x.data[0]}catch(e){fallo=true}
     if(r&&r.estado==='aprobado'){
@@ -75,4 +76,4 @@ function retorno(id){
 const pid=new URLSearchParams(location.search).get('pedido');
 if(pid&&/^[0-9a-f-]{36}$/i.test(pid))retorno(pid);
 })();
-        
+  
