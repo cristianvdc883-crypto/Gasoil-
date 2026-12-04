@@ -130,5 +130,33 @@ const r1=await sb.rpc('dueno_set_ajuste',{p_clave:'precio_usd',p_valor:String(p)
 const r2=await sb.rpc('dueno_set_ajuste',{p_clave:'tipo_dolar',p_valor:AJ.tipo});
 if(r1.error||r2.error)return alert('No se pudo: '+(r1.error||r2.error).message);
 await traerCot();$('aCot').value=COT?COT.v:'';renderPlat();alert('Guardado.');
+};  
+// ---- Crear cuenta de cliente (patrón + maquinistas) ----
+let nuevoAbierto=false;
+const cajaN=document.createElement('div');
+cajaN.style.cssText='margin:0 0 12px';
+$('pClientes').parentNode.insertBefore(cajaN,$('pClientes'));
+const bloqueMaq=i=>`<label>Maquinista ${i}</label><input class="nm" placeholder="Nombre"><input class="ne" type="email" placeholder="Email"><input class="nc" placeholder="Clave (mín. 6)">`;
+function pintarNuevo(){
+cajaN.innerHTML=nuevoAbierto
+?`<label style="margin-top:0">Nombre del campo</label><input id="nCampo"><label>Patrón</label><input id="nPat" placeholder="Nombre"><input id="nPE" type="email" placeholder="Email"><input id="nPC" placeholder="Clave (mín. 6)"><div id="nMaqs">${bloqueMaq(1)}</div><div class="two"><div><label>Usuarios máx.</label><input id="nMax" type="number" value="3"></div><div><label>Días de acceso</label><input id="nDias" type="number" value="30"></div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="chip" id="nMas">+ Maquinista</button><button class="chip" id="nOk">Crear cuenta</button><button class="chip" id="nNo">Cancelar</button></div>`
+:'<button class="chip" id="nAbrir">+ Crear cuenta de cliente</button>';
+}
+pintarNuevo();
+cajaN.onclick=async e=>{
+const id=e.target.id;
+if(id==='nAbrir'){nuevoAbierto=true;return pintarNuevo()}
+if(id==='nNo'){nuevoAbierto=false;return pintarNuevo()}
+if(id==='nMas'){$('nMaqs').insertAdjacentHTML('beforeend',bloqueMaq(document.querySelectorAll('.nm').length+1));return}
+if(id!=='nOk'||sinRed())return;
+const maq=[...document.querySelectorAll('.nm')].map((n,i)=>({nombre:n.value.trim(),email:document.querySelectorAll('.ne')[i].value.trim(),clave:document.querySelectorAll('.nc')[i].value})).filter(m=>m.nombre||m.email||m.clave);
+const body={campo:$('nCampo').value.trim(),patron:{nombre:$('nPat').value.trim(),email:$('nPE').value.trim(),clave:$('nPC').value},maquinistas:maq,max:parseInt($('nMax').value)||3,dias:parseInt($('nDias').value)||0};
+const malo=[body.patron,...maq].some(u=>!u.nombre||!u.email||u.clave.length<6);
+if(!body.campo||malo)return alert('Completá campo y, de cada usuario, nombre, email y clave de 6 o más caracteres.');
+e.target.disabled=true;
+const {data,error}=await sb.functions.invoke('crear-cuenta',{body});
+e.target.disabled=false;
+if(error||(data&&data.error))return alert('No se pudo: '+(error?error.message:data.error));
+alert('Cuenta creada: '+body.campo+' ('+(1+maq.length)+' usuarios).');
+nuevoAbierto=false;pintarNuevo();pintarPlat();
 };
-  
