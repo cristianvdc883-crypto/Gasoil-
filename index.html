@@ -535,7 +535,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="platform-heading"><div class="dashboard-kicker">CENTRO DE ADMINISTRACIÓN</div><h2>Plataforma</h2><p>Administrá precios, activaciones, clientes y cobranzas.</p></div>
  <div class="platform-subnav" role="group" aria-label="Secciones de plataforma">
   <button type="button" class="on" data-ppane="configuracion" aria-pressed="true">Configuración</button>
-  <button type="button" data-ppane="clientes" aria-pressed="false">Clientes y cobros</button>
+  <button type="button" data-ppane="clientes" aria-pressed="false">Clientes</button>
+  <button type="button" data-ppane="cobros" aria-pressed="false">Cobros</button>
  </div>
  <div id="platformConfig" class="platform-pane-grid">
   <div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">CONFIGURACIÓN COMERCIAL</div><h3>Precio y cotización</h3><p>Definí el precio mensual y el tipo de cambio de referencia.</p></div><span class="platform-icon">$</span></div>
@@ -550,6 +551,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div id="platformClients" class="platform-pane-grid hide">
   <div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">SEGUIMIENTO</div><h3>Vencimientos</h3><p>Cuentas que vencen dentro de 7 días o ya vencidas.</p></div><span class="platform-icon">◷</span></div><div id="pVence"></div></div>
   <div class="card platform-card platform-client-list"><div class="platform-card-head"><div><div class="dashboard-kicker">CARTERA</div><h3>Clientes</h3><p>Listado y estado de las cuentas registradas.</p></div><span class="platform-icon">♧</span></div><div id="pClientes"></div></div>
+ </div>
+ <div id="platformPaymentsPane" class="platform-pane-grid hide">
   <div class="card platform-card platform-payments"><div class="platform-card-head"><div><div class="dashboard-kicker">COBRANZAS</div><h3>Pagos</h3><p>Resumen de ingresos y movimientos de pago.</p></div><span class="platform-icon">↗</span></div><div id="pTotal" class="st"></div><div id="pPagos"></div></div>
  </div>
 </section>
