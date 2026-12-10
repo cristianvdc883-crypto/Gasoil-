@@ -249,6 +249,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #v-cargar #lista .row small{line-height:1.55}
 @media(min-width:760px){#v-cargar{max-width:900px;margin:0 auto}.load-capture{grid-template-columns:52px minmax(0,1fr) minmax(220px,.8fr)}.load-capture #btnFoto{grid-column:3;grid-row:1/3;margin:0;min-height:58px}.load-capture #sinFoto{grid-column:1/-1;margin-top:12px}.load-optional{gap:18px}}
 @media(max-width:520px){.load-heading{margin:2px 2px 16px}.load-capture{padding:16px;border-radius:16px}.load-capture-icon{width:44px;height:44px}.load-optional{flex-direction:column;gap:2px}.load-optional>div{width:100%}.load-field-primary{padding:13px}.load-history{padding:16px!important}}
+/* Datos del campo: organización de gestión y herramientas */
+.data-heading{margin:4px 2px 20px}.data-heading h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}.data-heading p,.data-card-head p,.data-subhead p{margin:0;color:var(--mu);font-size:13px;line-height:1.5}
+#v-datos .data-card{padding:clamp(17px,2.5vw,24px);border-radius:17px;margin-top:14px;border:1px solid var(--bd);box-shadow:0 3px 14px rgba(20,45,25,.035)}
+.data-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.data-card-head h3{font-size:18px;letter-spacing:-.3px;text-transform:none;color:var(--tx);margin:5px 0 4px}.data-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--accent);color:var(--gd);font-size:22px;flex:none}
+.data-note{padding:11px 13px;margin:0 0 14px;border-radius:11px;background:var(--bg);border:1px solid var(--bd);color:var(--mu);font-size:12px;line-height:1.55}
+.data-add-row{display:flex;align-items:stretch;gap:9px;margin:10px 0 12px}.data-add-row input{min-width:0;flex:1}.data-add-row button{white-space:nowrap;flex:none}
+.data-subhead{padding-top:16px;margin-top:15px;border-top:1px solid var(--bd)}.data-subhead h4{font-size:14px;color:var(--tx);margin:0 0 4px}.data-subhead p{font-size:12px;margin-bottom:9px}
+.data-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.data-tools-grid .data-card{margin-top:0!important;min-width:0}.data-tool .data-card-head{min-height:88px}.data-tool label{margin-top:8px}.data-tool button{width:100%;margin-top:10px}.data-info{margin-top:14px!important}
+#v-datos #campoInfo,#v-datos #listaM,#v-datos #listaSitios,#v-datos #listaIng,#v-datos #listaEq{min-width:0}#v-datos #listaM>*,#v-datos #listaSitios>*,#v-datos #listaIng>*,#v-datos #listaEq>*{max-width:100%}
+@media(max-width:620px){.data-tools-grid{grid-template-columns:1fr}.data-tool .data-card-head{min-height:0}.data-add-row{gap:7px}.data-add-row button{padding:0 11px!important;font-size:12px}}
 </style></head><body><div style="position:sticky;top:0;z-index:99999;background:#173f2a;color:#fff;padding:10px 14px;font:600 13px system-ui;text-align:center">VISTA PREVIA VISUAL · Datos y funciones desactivados · No conectado a producción</div>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
@@ -272,7 +282,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button class="big" id="nGuardar" style="margin-top:16px;padding:16px;font-size:18px">GUARDAR</button>
 <div class="st" id="nMsg"></div>
 </div></section>
-<section id="v-cargar">
+<section id="v-cargar" class="hide">
 <div class="load-heading">
  <div class="dashboard-kicker">REGISTRO DE COMBUSTIBLE</div>
  <h2>Nueva carga</h2>
@@ -365,34 +375,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="card"><h3 style="margin-top:0">Mis pagos</h3><div id="cPagos"></div></div>
 <div class="card" id="cContacto"></div>
 </section>
-<section id="v-datos" class="hide">
-<div class="card"><h3 style="margin-top:0">Tu campo</h3><div id="campoInfo" class="st"></div><h3>Equipo de trabajo</h3><div id="listaM"></div></div>
-<div class="card"><h3 style="margin-top:0">Campos y cisternas</h3><div class="st">Cada campo tiene su cisterna: cargá los litros cuando la llenan y el stock baja solo con cada carga.</div><div class="two" style="margin-top:8px"><input id="nuevoSitio" placeholder="Ej: Campo Norte" autocomplete="off"><button class="sec" id="addSitio" style="margin-top:0;width:auto;padding:0 16px">Agregar</button></div><div id="listaSitios"></div><h3>Movimientos de cisterna</h3><div id="listaIng"></div></div>
-<div class="card"><h3 style="margin-top:0">Equipos del campo</h3><div class="st">Tus maquinistas eligen de esta lista, así no escriben el nombre distinto.</div><label>Para el campo</label><select id="eqSitio"></select>
-<div class="two" style="margin-top:8px"><input id="nuevoEq" placeholder="Ej: John Deere 6110" autocomplete="off"><button class="sec" id="addEq" style="margin-top:0;width:auto;padding:0 16px">Agregar</button></div><div id="listaEq"></div></div>
-<div class="card">
-<h3 style="margin-top:0">Exportar a Excel</h3>
-<div class="st">Descargá las cargas de todo el campo, con el total de litros al final.</div>
-<label>Período</label>
-<select id="xPer"><option value="mes">Este mes</option><option value="otro">Elegir otro mes…</option><option value="todo">Todo el historial</option></select>
-<input id="xMes" type="month" class="hide" style="margin-top:8px">
-<button class="sec" id="csv">⬇ Exportar a Excel</button>
-<div class="st" id="xSt"></div>
+<section id="v-datos">
+<div class="data-heading"><div class="dashboard-kicker">CONFIGURACIÓN Y CONTROL</div><h2>Datos del campo</h2><p>Administrá tu equipo, el combustible y las herramientas de respaldo desde un solo lugar.</p></div>
+<div class="card data-card data-overview"><div class="data-card-head"><div><div class="dashboard-kicker">TU OPERACIÓN</div><h3>Campo y equipo de trabajo</h3><p>Información general y personas que participan de las tareas.</p></div><span class="data-icon">⌂</span></div><div id="campoInfo" class="st"></div><div class="data-subhead"><h4>Equipo de trabajo</h4><p>Miembros y maquinistas habilitados.</p></div><div id="listaM"></div></div>
+<div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">ABASTECIMIENTO</div><h3>Campos y cisternas</h3><p>Controlá los ingresos de combustible y el stock disponible.</p></div><span class="data-icon">▤</span></div><div class="data-note">Cada campo tiene su cisterna. Al registrar una carga, el stock se descuenta automáticamente.</div><div class="data-add-row"><input id="nuevoSitio" placeholder="Ej: Campo Norte" autocomplete="off"><button class="sec" id="addSitio" style="margin-top:0;width:auto;padding:0 16px">Agregar campo</button></div><div id="listaSitios"></div><div class="data-subhead"><h4>Movimientos de cisterna</h4><p>Ingresos y movimientos registrados.</p></div><div id="listaIng"></div></div>
+<div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">PARQUE DE MAQUINARIA</div><h3>Equipos del campo</h3><p>Unificá los nombres para evitar errores al registrar cargas.</p></div><span class="data-icon">⚙</span></div><div class="data-note">Los maquinistas podrán elegir los equipos de esta lista al cargar combustible.</div><label for="eqSitio">Asignar equipo al campo</label><select id="eqSitio"></select><div class="data-add-row"><input id="nuevoEq" placeholder="Ej: John Deere 6110" autocomplete="off"><button class="sec" id="addEq" style="margin-top:0;width:auto;padding:0 16px">Agregar equipo</button></div><div id="listaEq"></div></div>
+<div class="data-tools-grid">
+ <div class="card data-card data-tool"><div class="data-card-head"><div><div class="dashboard-kicker">ANÁLISIS</div><h3>Exportar a Excel</h3><p>Descargá las cargas del campo con el total de litros.</p></div><span class="data-icon">⇩</span></div><label for="xPer">Período del informe</label><select id="xPer"><option value="mes">Este mes</option><option value="otro">Elegir otro mes…</option><option value="todo">Todo el historial</option></select><input id="xMes" type="month" class="hide" style="margin-top:8px"><button class="sec" id="csv">⬇ Exportar a Excel</button><div class="st" id="xSt"></div></div>
+ <div class="card data-card data-tool"><div class="data-card-head"><div><div class="dashboard-kicker">SEGURIDAD DE DATOS</div><h3>Backup</h3><p>Protegé tus registros y recuperalos si cambiás de celular.</p></div><span class="data-icon">▣</span></div><div class="data-note">Guardá una copia en WhatsApp o en tu nube para tenerla disponible cuando la necesites.</div><button class="sec" id="exp">⬇ Exportar backup (.json)</button><button class="sec" id="imp2">⬆ Importar backup</button><input type="file" id="imp" accept=".json,application/json" class="hide"></div>
 </div>
-<div class="card">
-<h3 style="margin-top:0">Backup</h3>
-<div class="st">Guardá el archivo y mandátelo por WhatsApp o a tu nube. Si cambiás de celular, lo importás acá.</div>
-<button class="sec" id="exp">⬇ Exportar backup (.json)</button>
-<button class="sec" id="imp2">⬆ Importar backup</button>
-<input type="file" id="imp" accept=".json,application/json" class="hide">
-</div>
-<div class="card">
-<h3 style="margin-top:0">Lectura de fotos (OCR) sin internet</h3>
-<div class="st">Hacelo UNA vez con señal. Descarga el motor y lo deja guardado en el celular.</div>
-<button class="sec" id="prep">Preparar OCR offline</button>
-<div class="st" id="ocrst"></div>
-</div>
-<div class="card"><div class="st" id="info"></div></div>
+<div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">HERRAMIENTAS OFFLINE</div><h3>Lectura de fotos (OCR)</h3><p>Prepará el reconocimiento de imágenes para usarlo sin internet.</p></div><span class="data-icon">▧</span></div><div class="data-note">Hacelo una vez con señal. La aplicación descarga el motor y lo guarda en el celular.</div><button class="sec" id="prep">Preparar OCR offline</button><div class="st" id="ocrst"></div></div>
+<div class="card data-info"><div class="st" id="info"></div></div>
 </section>
 <nav class="hide">
 <button data-v="cargar" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h6"/></svg>Cargar</button>
