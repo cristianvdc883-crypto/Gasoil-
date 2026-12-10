@@ -441,8 +441,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="auth-heading"><div class="dashboard-kicker">SEGURIDAD DE LA CUENTA</div><h2>Elegí una nueva contraseña.</h2><p>Ingresá tu nueva clave y confirmala para recuperar el acceso.</p></div>
 <div class="card auth-card auth-reset">
 <div class="auth-card-head"><span class="auth-icon">⌑</span><div><div class="dashboard-kicker">RECUPERACIÓN</div><h3>Actualizar contraseña</h3><p>La contraseña debe tener al menos seis caracteres.</p></div></div>
-<label for="nPass">Contraseña nueva</label><input id="nPass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
-<label for="nPass2">Repetir contraseña</label><input id="nPass2" type="password" autocomplete="new-password" placeholder="Volvé a escribirla">
+<label for="nPass">Contraseña nueva</label><input id="nPass" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+<label for="nPass2">Repetir contraseña</label><input id="nPass2" type="password" minlength="6" autocomplete="new-password" placeholder="Volvé a escribirla">
 <button class="big" id="nGuardar" style="margin-top:18px;padding:16px;font-size:17px">GUARDAR CONTRASEÑA</button>
 <div class="st" id="nMsg" aria-live="polite"></div>
 </div>
