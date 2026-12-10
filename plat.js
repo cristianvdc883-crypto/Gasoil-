@@ -7,7 +7,7 @@ const baseDe=c=>{const h=iso(new Date());return c&&c.vence&&c.vence>h?c.vence:h}
 const sumDias=(b,d)=>{const x=new Date(b+'T00:00:00');x.setDate(x.getDate()+d);return iso(x)};
 const difDias=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
 function formFecha(c){
-return `<div style="margin-top:8px"><label style="margin-top:0">Vence el</label><input id="fV" type="date" value="${c.vence||''}"><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="chip" data-a="fechaOk" data-c="${c.campo_id}">Guardar fecha</button><button class="chip" data-a="fechaSin" data-c="${c.campo_id}">Sin vencimiento</button><button class="chip" data-a="fechaNo">Cancelar</button></div></div>`;
+return `<div style="margin-top:8px"><label for="fV" style="margin-top:0">Vence el</label><input id="fV" type="date" value="${c.vence||''}"><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="chip" data-a="fechaOk" data-c="${c.campo_id}">Guardar fecha</button><button class="chip" data-a="fechaSin" data-c="${c.campo_id}">Sin vencimiento</button><button class="chip" data-a="fechaNo">Cancelar</button></div></div>`;
 }
 const montoDe=d=>COT?Math.round(AJ.precio*COT.v*d/30/100)*100:0;
 const hint=d=>COT?`USD ${(AJ.precio*d/30).toFixed(2)} × $ ${COT.v.toLocaleString('es-AR')}`:'Sin cotización: escribí el monto a mano.';
@@ -31,7 +31,7 @@ await traerCot();$('aCot').value=COT?COT.v:'';
 renderPlat();
 }
 function formPago(id){
-return `<div style="margin-top:8px"><label style="margin-top:0">Monto cobrado ($)</label><input id="gM" type="number" inputmode="decimal"><div class="st" id="gH"></div><div class="two"><div><label>Medio</label><select id="gD"><option>Transferencia</option><option>MercadoPago</option><option>Efectivo</option><option>Otro</option></select></div><div><label>Días que paga</label><input id="gN" type="number" value="30"></div></div><label>Vence el</label><input id="gV" type="date"><label>Nota (opcional)</label><input id="gT"><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" data-a="pagoOk" data-c="${id}">Guardar pago</button><button class="chip" data-a="pagoNo">Cancelar</button></div></div>`;
+return `<div style="margin-top:8px"><label for="gM" style="margin-top:0">Monto cobrado ($)</label><input id="gM" type="number" inputmode="decimal"><div class="st" id="gH"></div><div class="two"><div><label for="gD">Medio</label><select id="gD"><option>Transferencia</option><option>MercadoPago</option><option>Efectivo</option><option>Otro</option></select></div><div><label for="gN">Días que paga</label><input id="gN" type="number" value="30"></div></div><label for="gV">Vence el</label><input id="gV" type="date"><label for="gT">Nota (opcional)</label><input id="gT"><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" data-a="pagoOk" data-c="${id}">Guardar pago</button><button class="chip" data-a="pagoNo">Cancelar</button></div></div>`;
 }
 function filaCli(c,i,falta){
 const sus=!c.activo,ven=!sus&&c.vence&&falta(c)<0;
@@ -136,10 +136,10 @@ let nuevoAbierto=false;
 const cajaN=document.createElement('div');
 cajaN.style.cssText='margin:0 0 12px';
 $('pClientes').parentNode.insertBefore(cajaN,$('pClientes'));
-const bloqueMaq=i=>`<label>Maquinista ${i}</label><input class="nm" placeholder="Nombre"><input class="ne" type="email" placeholder="Email"><input class="nc" placeholder="Clave (mín. 6)">`;
+const bloqueMaq=i=>`<label for="maqNombre${i}">Maquinista ${i} · nombre</label><input id="maqNombre${i}" class="nm" autocomplete="name" placeholder="Nombre"><label for="maqEmail${i}">Email</label><input id="maqEmail${i}" class="ne" type="email" autocomplete="email" placeholder="Email"><label for="maqClave${i}">Clave</label><input id="maqClave${i}" class="nc" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">`;
 function pintarNuevo(){
 cajaN.innerHTML=nuevoAbierto
-?`<label style="margin-top:0">Nombre del campo</label><input id="nCampo"><label>Patrón</label><input id="nPat" placeholder="Nombre"><input id="nPE" type="email" placeholder="Email"><input id="nPC" placeholder="Clave (mín. 6)"><div id="nMaqs">${bloqueMaq(1)}</div><div class="two"><div><label>Usuarios máx.</label><input id="nMax" type="number" value="3"></div><div><label>Días de acceso</label><input id="nDias" type="number" value="30"></div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="chip" id="nMas">+ Maquinista</button><button class="chip" id="nOk">Crear cuenta</button><button class="chip" id="nNo">Cancelar</button></div>`
+?`<label for="nCampo" style="margin-top:0">Nombre del campo</label><input id="nCampo"><label for="nPat">Patrón</label><input id="nPat" placeholder="Nombre"><label for="nPE">Email del patrón</label><input id="nPE" type="email" autocomplete="email" placeholder="Email"><label for="nPC">Clave del patrón</label><input id="nPC" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres"><div id="nMaqs">${bloqueMaq(1)}</div><div class="two"><div><label>Usuarios máx.</label><input id="nMax" type="number" value="3"></div><div><label>Días de acceso</label><input id="nDias" type="number" value="30"></div></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="chip" id="nMas">+ Maquinista</button><button class="chip" id="nOk">Crear cuenta</button><button class="chip" id="nNo">Cancelar</button></div>`
 :'<button class="chip" id="nAbrir">+ Crear cuenta de cliente</button>';
 }
 pintarNuevo();
