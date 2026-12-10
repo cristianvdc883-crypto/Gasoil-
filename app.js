@@ -297,7 +297,7 @@ sb.from('cargas').select('sync_id,maquina,litros,horometro,lote,created_at,user_
 sb.from('profiles').select('id,email,nombre,rol,baja').eq('campo_id',perfil.campo_id)]);
 if(c.error||p.error){errSync=/fetch|network/i.test(String((c.error||p.error).message))?'':' · ⚠ '+String((c.error||p.error).message).slice(0,40);return}
 errSync='';
-const m=Object.fromEntries(p.data.map(x=>[x.id,(x.nombre||x.email.split('@')[0])+(x.baja?' (baja)':'')]));
+const m=Object.fromEntries(p.data.map(x=>[x.id,(x.nombre||(x.email||'').split('@')[0]||'Usuario')+(x.baja?' (baja)':'')]));
 remoto={filas:c.data.map(r=>({sid:r.sync_id,eq:r.maquina,l:+r.litros,h:+r.horometro||0,lote:r.lote||'',f:loc(r.created_at),quien:m[r.user_id]||'?',sitio:r.sitio_id})),miembros:p.data};
 localStorage.setItem('remoto',JSON.stringify(remoto));
 }
