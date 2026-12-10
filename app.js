@@ -162,7 +162,7 @@ const cargasDe=async m=>{
 if(navigator.onLine&&sb){
 try{
 await sync();
-const quien=Object.fromEntries((remoto.miembros||[]).filter(x=>x&&x.id).map(x=>[x.id,(x.nombre||x.email.split('@')[0])+(x.baja?' (baja)':'')]));
+const quien=Object.fromEntries((remoto.miembros||[]).filter(x=>x&&x.id).map(x=>[x.id,(x.nombre||((x.email||'').split('@')[0])||'Usuario')+(x.baja?' (baja)':'')]));
 let out=[],from=0;
 for(;;){
 let q=sb.from('cargas').select('maquina,litros,horometro,lote,created_at,user_id,sitio_id').eq('campo_id',perfil.campo_id).order('created_at',{ascending:true}).order('sync_id').range(from,from+999);
@@ -209,7 +209,7 @@ $('info').textContent=`${regs.length} cargas guardadas en este celular. Si borr�
 const aMsg=t=>$('aMsg').textContent=t;
 let errSync='';
 const loc=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
-function panel(){const s=new Set(remoto.filas.map(r=>r.sid));return remoto.filas.concat(regs.filter(r=>!s.has(r.sid)).map(r=>({...r,quien:perfil?perfil.email.split('@')[0]:'yo',sitio:r.sitio_id})))}
+function panel(){const s=new Set(remoto.filas.map(r=>r.sid));return remoto.filas.concat(regs.filter(r=>!s.has(r.sid)).map(r=>({...r,quien:perfil?((perfil.email||'').split('@')[0]||'yo'):'yo',sitio:r.sitio_id})))}
 async function cargarPerfil(u){
 const {data,error}=await sb.from('profiles').select('id,email,rol,campo_id,invite_code,baja,es_dueno,campos!campo_id(nombre,max_devices)').eq('id',u.id).single();
 if(error)throw error;
@@ -299,7 +299,7 @@ await bajarSitios();
 await bajarEquipos();
 await bajarMias();
 if(perfil.rol==='ADMIN'){await bajarPanel();await bajarStock()}
-}catch(e){}
+}catch(e){errSync=' · ⚠ '+String(e&&e.message||'No se pudo sincronizar').slice(0,40)}
 render();renderEstado();
 }
 $('salir').onclick=async()=>{
