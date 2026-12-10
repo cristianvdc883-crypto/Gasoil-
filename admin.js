@@ -1,9 +1,7 @@
 let listaEq=[],sitios=[],stock={},eqLista=[],fSit='';
-try{
-listaEq=JSON.parse(localStorage.getItem('equipos')||'[]').map(x=>typeof x==='string'?{n:x,s:null}:x);
-sitios=JSON.parse(localStorage.getItem('sitios')||'[]');
-stock=JSON.parse(localStorage.getItem('stock')||'{}');
-}catch(e){}
+try{const a=JSON.parse(localStorage.getItem('equipos')||'[]');if(Array.isArray(a))listaEq=a.map(x=>typeof x==='string'?{n:x,s:null}:x)}catch(e){}
+try{const a=JSON.parse(localStorage.getItem('sitios')||'[]');if(Array.isArray(a))sitios=a}catch(e){}
+try{const a=JSON.parse(localStorage.getItem('stock')||'{}');if(a&&typeof a==='object'&&!Array.isArray(a))stock=a}catch(e){}
 const falla=(x,e)=>{if(e&&!/fetch|network/i.test(String(e.message))){errSync=' · ⚠ '+x+': '+String(e.message).slice(0,45);renderEstado()}};
 const nSit=id=>(sitios.find(x=>x.id===id)||{}).nombre||'';
 const sinRed=()=>!navigator.onLine&&(alert('Necesitás señal para esto.'),true);
