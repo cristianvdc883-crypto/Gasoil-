@@ -56,7 +56,7 @@ $('listaSitios').onclick=async e=>{
 const a=e.target.dataset.a,id=e.target.dataset.s;if(!a||sinRed())return;
 if(a==='del'){
 if(!confirm('¿Borrar el campo "'+nSit(id)+'"? Se borran también sus equipos.'))return;
-const {error}=await sb.from('sitios').delete().eq('id',id);
+const {error}=await sb.from('sitios').delete().eq('campo_id',perfil.campo_id).eq('id',id);
 if(error)return alert(error.code==='23503'?'No se puede borrar: ya tiene cargas.':error.message);
 await bajarSitios();bajarEquipos();return;
 }
@@ -117,17 +117,17 @@ if(sinRed())return;
 let r;
 if(c==='b'){
 if(!confirm('¿Borrar esta carga? El stock de la cisterna se recalcula.'))return;
-r=await sb.from('cargas').delete().eq('sync_id',i).select('sync_id');
+r=await sb.from('cargas').delete().eq('campo_id',perfil.campo_id).eq('sync_id',i).select('sync_id');
 }else{
 const l=parseFloat($('eL').value),eq=$('eE').value.trim();
 if(!(l>0)||!eq)return alert('Litros y equipo son obligatorios.');
-r=await sb.from('cargas').update({litros:l,maquina:eq,horometro:parseFloat($('eH').value)||null,lote:$('eT').value.trim()||null,sitio_id:$('eS').value||null}).eq('sync_id',i).select('sync_id');
+r=await sb.from('cargas').update({litros:l,maquina:eq,horometro:parseFloat($('eH').value)||null,lote:$('eT').value.trim()||null,sitio_id:$('eS').value||null}) .eq('campo_id',perfil.campo_id).eq('sync_id',i).select('sync_id');
 }
 if(r.error||!r.data.length)return alert('No se pudo: '+(r.error?r.error.message:'sin permiso o la carga ya no existe.'));
 editSid='';await bajarPanel();await bajarStock();renderRes();
 };
 async function bajarIngresos(){
-const {data,error}=await sb.from('ingresos').select('id,sitio_id,litros,created_at').order('created_at',{ascending:false}).limit(20);
+const {data,error}=await sb.from('ingresos').select('id,sitio_id,litros,created_at').eq('campo_id',perfil.campo_id).order('created_at',{ascending:false}).limit(20);
 if(error)return falla('movimientos',error);if(!Array.isArray(data))return falla('movimientos',new Error('respuesta inválida'));ingr=data.filter(x=>x&&typeof x==='object');pintarIng();
 }
 function pintarIng(){
@@ -135,7 +135,7 @@ $('listaIng').innerHTML=ingr.map(x=>`<div class="row"><div><b>${x.litros>0?'+':'
 }
 $('listaIng').onclick=async e=>{
 const id=e.target.dataset.m;if(!id||sinRed()||!confirm('¿Borrar este movimiento? El stock se recalcula.'))return;
-const {data,error}=await sb.from('ingresos').delete().eq('id',id).select('id');
+const {data,error}=await sb.from('ingresos').delete().eq('campo_id',perfil.campo_id).eq('id',id).select('id');
 if(error||!data.length)return alert('No se pudo borrar: '+(error?error.message:'el servidor no borró nada (falta permiso).'));
 bajarStock();
 };
@@ -150,10 +150,10 @@ const x=remoto.miembros.find(y=>y.id===i);if(!x)return;
 let q;
 if(u==='e'){
 const n=prompt('Nombre para mostrar de '+x.email+':',x.nombre||'');if(n===null)return;
-q=await sb.from('profiles').update({nombre:n.trim()||null}).eq('id',i).select('id');
+q=await sb.from('profiles').update({nombre:n.trim()||null}).eq('campo_id',perfil.campo_id).eq('id',i).select('id');
 }else{
 if(u==='b'&&!confirm('¿Dar de baja a '+(x.nombre||x.email)+'? No podrá ingresar ni cargar, pero sus cargas anteriores se conservan.'))return;
-q=await sb.from('profiles').update({baja:u==='b'}).eq('id',i).select('id');
+q=await sb.from('profiles').update({baja:u==='b'}).eq('campo_id',perfil.campo_id).eq('id',i).select('id');
 }
 if(q.error||!q.data.length)return alert('No se pudo: '+(q.error?q.error.message:'sin permiso.'));
 await bajarPanel();renderInfo();
