@@ -415,7 +415,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #loadRegisterPane,#loadHistoryPane{min-width:0}
 </style></head><body>
 <h1>Gasoil Campo</h1>
-<div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
+<div id="hdr" class="hdr hide"><span id="quien"></span><span id="est" role="status" aria-live="polite" aria-atomic="true"></span><button id="salir">Salir</button></div>
 <section id="v-auth" class="hide">
 <div class="auth-heading"><div class="dashboard-kicker">GASOIL CAMPO</div><h2>Tu campo, bajo control.</h2><p>Ingresá a tu cuenta o registrá un nuevo campo para empezar.</p></div>
 <div class="card auth-card">
@@ -469,7 +469,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="card hide load-form" id="form">
  <div class="load-form-head"><div class="dashboard-kicker">DETALLE DE LA OPERACIÓN</div><h3>Datos de la carga</h3><p>Completá los datos y revisalos antes de guardar.</p></div>
  <img class="prev" id="prev" alt="">
- <div class="st" id="st"></div>
+ <div class="st" id="st" role="status" aria-live="polite" aria-atomic="true"></div>
  <div class="load-field-primary"><label for="litros">Litros cargados</label><div class="load-litres-wrap"><input id="litros" type="number" aria-required="true" inputmode="decimal" step="0.01" placeholder="0.00"><span>L</span></div><div class="chips" id="chips"></div></div>
  <div id="sitioBox" class="hide"><label for="sitioSel">Campo</label><select id="sitioSel"></select></div>
  <label for="equipo">Equipo</label>
@@ -583,10 +583,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </div>
  <div id="datosHerramientas" class="data-tools-page hide">
   <div class="data-tools-grid">
-   <div class="card data-card data-tool"><div class="data-card-head"><div><div class="dashboard-kicker">ANÁLISIS</div><h3>Exportar a Excel</h3><p>Descargá las cargas del campo con el total de litros.</p></div><span class="data-icon">⇩</span></div><label for="xPer">Período del informe</label><select id="xPer"><option value="mes">Este mes</option><option value="otro">Elegir otro mes…</option><option value="todo">Todo el historial</option></select><input id="xMes" type="month" class="hide" style="margin-top:8px" aria-label="Mes del informe"><button class="sec" id="csv">⬇ Exportar a Excel</button><div class="st" id="xSt"></div></div>
+   <div class="card data-card data-tool"><div class="data-card-head"><div><div class="dashboard-kicker">ANÁLISIS</div><h3>Exportar a Excel</h3><p>Descargá las cargas del campo con el total de litros.</p></div><span class="data-icon">⇩</span></div><label for="xPer">Período del informe</label><select id="xPer"><option value="mes">Este mes</option><option value="otro">Elegir otro mes…</option><option value="todo">Todo el historial</option></select><input id="xMes" type="month" class="hide" style="margin-top:8px" aria-label="Mes del informe"><button class="sec" id="csv">⬇ Exportar a Excel</button><div class="st" id="xSt" role="status" aria-live="polite" aria-atomic="true"></div></div>
    <div class="card data-card data-tool"><div class="data-card-head"><div><div class="dashboard-kicker">SEGURIDAD DE DATOS</div><h3>Backup</h3><p>Protegé tus registros y recuperalos si cambiás de celular.</p></div><span class="data-icon">▣</span></div><div class="data-note">Guardá una copia en WhatsApp o en tu nube para tenerla disponible cuando la necesites.</div><button class="sec" id="exp">⬇ Exportar backup (.json)</button><button class="sec" id="imp2">⬆ Importar backup</button><input type="file" id="imp" accept=".json,application/json" class="hide" aria-label="Archivo de copia de seguridad para importar"></div>
   </div>
-  <div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">HERRAMIENTAS OFFLINE</div><h3>Lectura de fotos (OCR)</h3><p>Prepará el reconocimiento de imágenes para usarlo sin internet.</p></div><span class="data-icon">▧</span></div><div class="data-note">Hacelo una vez con señal. La aplicación descarga el motor y lo guarda en el celular.</div><button class="sec" id="prep">Preparar OCR offline</button><div class="st" id="ocrst"></div></div>
+  <div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">HERRAMIENTAS OFFLINE</div><h3>Lectura de fotos (OCR)</h3><p>Prepará el reconocimiento de imágenes para usarlo sin internet.</p></div><span class="data-icon">▧</span></div><div class="data-note">Hacelo una vez con señal. La aplicación descarga el motor y lo guarda en el celular.</div><button class="sec" id="prep">Preparar OCR offline</button><div class="st" id="ocrst" role="status" aria-live="polite" aria-atomic="true"></div></div>
   <div class="card data-info"><div class="st" id="info"></div></div>
  </div>
 </section>
