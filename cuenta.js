@@ -1,7 +1,7 @@
 // Datos de cobro que ven los clientes. Si ponés tu WhatsApp en "wa" (con código de país, sin + ni espacios, ej: 5493534123456), el botón "Ya pagué" abre WhatsApp. Si queda vacío, abre el mail.
 const PAGO={alias:'cristian-30.1',titular:'Cristian Nicolás Pereyra',wa:'5493584602689',mail:'apps19445@gmail.com'};
 let CU=null,COTC=null,errC='';
-try{CU=JSON.parse(localStorage.getItem('cuenta')||'null');COTC=JSON.parse(localStorage.getItem('cotc')||'null')}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('cuenta')||'null');CU=c&&typeof c==='object'&&!Array.isArray(c)?c:null;if(CU&&!Array.isArray(CU.pagos))CU.pagos=[];const q=JSON.parse(localStorage.getItem('cotc')||'null');COTC=q&&typeof q==='object'&&!Array.isArray(q)&&Number.isFinite(+q.v)&&+q.v>0?q:null}catch(e){CU=null;COTC=null}
 const pesoC=n=>'$ '+Math.round(n).toLocaleString('es-AR');
 const ddC=s=>new Date(s).toLocaleDateString('es-AR');
 const hoyC=()=>{const x=new Date();x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
