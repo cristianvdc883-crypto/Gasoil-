@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Gasoil Campo</title>
-<script>window.onerror=function(m,u,l){document.body.insertAdjacentHTML('beforeend','<pre style="color:#b00;white-space:pre-wrap;font-size:12px;padding:8px">⚠ '+m+' (línea '+l+')</pre>')}</script>
+<script>window.onerror=function(m,u,l){var p=document.createElement('pre');p.style.cssText='color:#b00;white-space:pre-wrap;font-size:12px;padding:8px';p.textContent='⚠ '+String(m)+' (línea '+String(l)+')';if(document.body)document.body.appendChild(p);else document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(p)},{once:true})}</script>
 <style>
 :root{--bg:#f5f6f4;--card:#fff;--tx:#1b1f1a;--mu:#6b7569;--bd:#e1e4de;--g:#1e9e4a;--gd:#17803b;--red:#c62828}
 @media(prefers-color-scheme:dark){:root{--bg:#121512;--card:#1b201a;--tx:#eef2ec;--mu:#9aa596;--bd:#2c342a;--red:#ef6a6a}}
