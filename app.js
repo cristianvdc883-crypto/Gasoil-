@@ -156,7 +156,43 @@ return Object.entries(m).sort((a,b)=>sum(b[1])-sum(a[1])).map(([n,l])=>`<div cla
 const sum=l=>l.reduce((a,r)=>a+r.l,0);
 $('mes').onchange=e=>{mes=e.target.value;renderRes()};
 function bajar(texto,tipo,nombre){const url=URL.createObjectURL(new Blob([texto],{type:tipo})),a=document.createElement('a');a.href=url;a.download=nombre;a.style.display='none';document.body.appendChild(a);try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}}
-$('exp').onclick=()=>bajar(JSON.stringify(regs),'application/json','gasoil-backup-'+nowLocal().slice(0,10)+'.json');
+$('exp').onclick=async()=>{
+const btn=$('exp'),estado=$('backupSt');
+btn.disabled=true;estado.textContent='Preparando copia…';
+try{
+let copia=[],completa=false;
+if(navigator.onLine&&sb&&perfil&&perfil.id){
+let todas=[],desde=0;
+for(;;){
+const {data,error}=await sb.from('cargas')
+.select('sync_id,maquina,litros,horometro,lote,created_at,sitio_id,lat,lng')
+.eq('user_id',perfil.id)
+.order('created_at',{ascending:true}).order('sync_id',{ascending:true})
+.range(desde,desde+499);
+if(error)throw error;
+if(!Array.isArray(data))throw new Error('El servidor devolvió una respuesta inválida.');
+todas=todas.concat(data);
+if(data.length<500)break;
+desde+=500;
+}
+const locales=new Map(regs.filter(r=>r&&r.sid).map(r=>[r.sid,r]));
+copia=todas.map(r=>{
+const local=locales.get(r.sync_id);
+return {id:r.sync_id,sid:r.sync_id,ok:1,sitio_id:r.sitio_id||null,eq:r.maquina,l:Number(r.litros),h:Number(r.horometro)||0,lote:r.lote||'',f:loc(r.created_at),img:local&&typeof local.img==='string'?local.img:'',...(Number.isFinite(Number(r.lat))?{lat:Number(r.lat)}:{}),...(Number.isFinite(Number(r.lng))?{lng:Number(r.lng)}:{})};
+});
+const vistos=new Set(copia.map(r=>r.sid));
+regs.filter(r=>!r.sid||!vistos.has(r.sid)).forEach(r=>copia.push({...r}));
+completa=true;
+}else{
+copia=regs.map(r=>({...r}));
+}
+if(!copia.length){estado.textContent='No hay registros para respaldar.';return}
+bajar(JSON.stringify(copia,null,2),'application/json','gasoil-backup-'+(completa?'completo-':'local-')+nowLocal().slice(0,10)+'.json');
+estado.textContent=completa?copia.length+' registros respaldados: historial completo de tu usuario más cargas locales.':'Copia local de '+copia.length+' registros. ATENCIÓN: sin conexión no incluye el historial completo del servidor.';
+}catch(e){
+estado.textContent='No se pudo completar el backup: '+String(e&&e.message||e)+' No se descargó una copia incompleta.';
+}finally{btn.disabled=false}
+};
 $('imp2').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{
 const f=e.target.files[0];e.target.value='';if(!f)return;
