@@ -32,7 +32,7 @@ function filas(list,etiqueta,detalle){
 }
 
 function pintar(){
-  const card=document.querySelector('#v-informes .reports-card');
+  const card=document.querySelector('#loteReportCard');
   if(!card)return;
   let box=$('repLoteBox');
   if(!box){
