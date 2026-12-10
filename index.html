@@ -391,6 +391,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .data-tools-page>.data-card{margin-top:14px!important}
 @media(min-width:760px){#v-datos:not(.hide){display:block!important}}
 @media(max-width:620px){.data-management-grid{grid-template-columns:1fr;gap:12px}.data-management-grid>.data-overview{grid-column:auto}.data-subnav button{padding:10px 7px;font-size:12px}}
+
+/* Plataforma: separar configuración de la gestión de clientes y cobros */
+.platform-subnav{display:flex;gap:8px;padding:5px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.platform-subnav button{flex:1;min-width:0;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--mu);font-size:13px;font-weight:750}
+.platform-subnav button.on{background:var(--accent);color:var(--gd)}
+.platform-pane-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.platform-pane-grid>.platform-card{margin-top:0!important;min-width:0}
+.platform-client-list,.platform-payments{grid-column:1/-1}
+@media(min-width:760px){#v-plat:not(.hide){display:block!important}}
+@media(max-width:620px){.platform-pane-grid{grid-template-columns:1fr;gap:12px}.platform-client-list,.platform-payments{grid-column:auto}.platform-subnav button{padding:10px 7px;font-size:12px}}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
@@ -502,18 +512,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="card reports-card" id="loteReportCard"></div>
 </section>
 <section id="v-plat" class="hide">
-<div class="platform-heading"><div class="dashboard-kicker">CENTRO DE ADMINISTRACIÓN</div><h2>Plataforma</h2><p>Configuración comercial, activaciones y seguimiento de cuentas.</p></div>
-<div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">CONFIGURACIÓN COMERCIAL</div><h3>Precio y cotización</h3><p>Definí el precio mensual y el tipo de cambio de referencia.</p></div><span class="platform-icon">$</span></div>
-<div class="platform-input-grid"><div><label for="aPrecio">Precio mensual (USD)</label><input id="aPrecio" type="number" inputmode="decimal"></div><div><label for="aTipo">Dólar a usar</label><select id="aTipo"><option value="oficial">Oficial</option><option value="blue">Blue</option><option value="bolsa">MEP</option><option value="tarjeta">Tarjeta</option><option value="mayorista">Mayorista</option></select></div></div>
-<label for="aCot">Cotización ($ por dólar)</label><div class="platform-cot-row"><input id="aCot" type="number" inputmode="decimal"><button class="sec" id="aTraer" style="margin-top:0;width:auto;padding:0 14px">Traer de hoy</button></div>
-<div id="aResumen" class="st platform-summary" style="font-size:15px"></div><button class="sec" id="aGuardar">Guardar precio y tipo de dólar</button></div>
-<div class="card platform-card platform-activation"><div class="platform-card-head"><div><div class="dashboard-kicker">ALTAS DE CLIENTES</div><h3>Código de activación</h3><p>Generá códigos para habilitar nuevas cuentas.</p></div><span class="platform-icon">⌁</span></div>
-<div class="data-note">Entregá el código al cliente cuando el pago esté confirmado. Cada código permite crear una sola cuenta de patrón.</div>
-<div class="platform-input-grid"><div><label for="pMax">Cantidad de usuarios</label><input id="pMax" type="number" value="3"></div><div><label for="pDias">Vigencia en días</label><input id="pDias" type="number" value="30"><span class="platform-help">Dejá vacío si no tiene vencimiento.</span></div></div>
-<button class="big" id="pCrear" style="margin-top:16px;padding:15px;font-size:16px">＋ Generar código</button><div class="platform-subhead"><h4>Códigos sin usar</h4><p>Activaciones disponibles.</p></div><div id="pCodigos"></div></div>
-<div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">SEGUIMIENTO</div><h3>Vencimientos</h3><p>Cuentas que vencen dentro de 7 días o ya vencidas.</p></div><span class="platform-icon">◷</span></div><div id="pVence"></div></div>
-<div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">CARTERA</div><h3>Clientes</h3><p>Listado y estado de las cuentas registradas.</p></div><span class="platform-icon">♧</span></div><div id="pClientes"></div></div>
-<div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">COBRANZAS</div><h3>Pagos</h3><p>Resumen de ingresos y movimientos de pago.</p></div><span class="platform-icon">↗</span></div><div id="pTotal" class="st"></div><div id="pPagos"></div></div>
+ <div class="platform-heading"><div class="dashboard-kicker">CENTRO DE ADMINISTRACIÓN</div><h2>Plataforma</h2><p>Administrá precios, activaciones, clientes y cobranzas.</p></div>
+ <div class="platform-subnav" role="group" aria-label="Secciones de plataforma">
+  <button type="button" class="on" data-ppane="configuracion">Configuración</button>
+  <button type="button" data-ppane="clientes">Clientes y cobros</button>
+ </div>
+ <div id="platformConfig" class="platform-pane-grid">
+  <div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">CONFIGURACIÓN COMERCIAL</div><h3>Precio y cotización</h3><p>Definí el precio mensual y el tipo de cambio de referencia.</p></div><span class="platform-icon">$</span></div>
+  <div class="platform-input-grid"><div><label for="aPrecio">Precio mensual (USD)</label><input id="aPrecio" type="number" inputmode="decimal"></div><div><label for="aTipo">Dólar a usar</label><select id="aTipo"><option value="oficial">Oficial</option><option value="blue">Blue</option><option value="bolsa">MEP</option><option value="tarjeta">Tarjeta</option><option value="mayorista">Mayorista</option></select></div></div>
+  <label for="aCot">Cotización ($ por dólar)</label><div class="platform-cot-row"><input id="aCot" type="number" inputmode="decimal"><button class="sec" id="aTraer" style="margin-top:0;width:auto;padding:0 14px">Traer de hoy</button></div>
+  <div id="aResumen" class="st platform-summary" style="font-size:15px"></div><button class="sec" id="aGuardar">Guardar precio y tipo de dólar</button></div>
+  <div class="card platform-card platform-activation"><div class="platform-card-head"><div><div class="dashboard-kicker">ALTAS DE CLIENTES</div><h3>Código de activación</h3><p>Generá códigos para habilitar nuevas cuentas.</p></div><span class="platform-icon">⌁</span></div>
+  <div class="data-note">Entregá el código al cliente cuando el pago esté confirmado. Cada código permite crear una sola cuenta de patrón.</div>
+  <div class="platform-input-grid"><div><label for="pMax">Cantidad de usuarios</label><input id="pMax" type="number" value="3"></div><div><label for="pDias">Vigencia en días</label><input id="pDias" type="number" value="30"><span class="platform-help">Dejá vacío si no tiene vencimiento.</span></div></div>
+  <button class="big" id="pCrear" style="margin-top:16px;padding:15px;font-size:16px">＋ Generar código</button><div class="platform-subhead"><h4>Códigos sin usar</h4><p>Activaciones disponibles.</p></div><div id="pCodigos"></div></div>
+ </div>
+ <div id="platformClients" class="platform-pane-grid hide">
+  <div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">SEGUIMIENTO</div><h3>Vencimientos</h3><p>Cuentas que vencen dentro de 7 días o ya vencidas.</p></div><span class="platform-icon">◷</span></div><div id="pVence"></div></div>
+  <div class="card platform-card platform-client-list"><div class="platform-card-head"><div><div class="dashboard-kicker">CARTERA</div><h3>Clientes</h3><p>Listado y estado de las cuentas registradas.</p></div><span class="platform-icon">♧</span></div><div id="pClientes"></div></div>
+  <div class="card platform-card platform-payments"><div class="platform-card-head"><div><div class="dashboard-kicker">COBRANZAS</div><h3>Pagos</h3><p>Resumen de ingresos y movimientos de pago.</p></div><span class="platform-icon">↗</span></div><div id="pTotal" class="st"></div><div id="pPagos"></div></div>
+ </div>
 </section>
 <section id="v-cuenta" class="hide">
 <div class="account-heading"><div class="dashboard-kicker">MI SUSCRIPCIÓN</div><h2>Mi cuenta</h2><p>Consultá el estado de tu servicio, el importe y tus pagos.</p></div>
