@@ -6,7 +6,7 @@ if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recup=true;sho
 let regs=load(),thumb='',mes=new Date().toISOString().slice(0,7),perfil=null,pos=null,destino='litros',chipT='litros';
 let remoto={filas:[],miembros:[]};try{const r=JSON.parse(localStorage.getItem('remoto')||'null');if(r&&typeof r==='object'){if(Array.isArray(r.filas))remoto.filas=r.filas;if(Array.isArray(r.miembros))remoto.miembros=r.miembros}}catch(e){}
 regs.forEach(r=>{if(!r.sid){r.sid=crypto.randomUUID();r.ok=0}});
-function load(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}}
+function load(){try{const a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a.filter(r=>r&&typeof r==='object'&&!Array.isArray(r)):[]}catch(e){return[]}}
 function persist(){try{localStorage.setItem(K,JSON.stringify(regs));return true}catch(e){alert('No se pudo guardar: sin espacio.');return false}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const st=t=>$('st').textContent=t;
@@ -110,7 +110,7 @@ regs.push({id:Date.now(),sid:crypto.randomUUID(),ok:0,sitio_id:$('sitioSel').val
 if(!persist()){regs.pop();return}
 $('form').classList.add('hide');render();sync();
 };
-let mias=[];try{mias=JSON.parse(localStorage.getItem('mias')||'[]')}catch(e){}
+let mias=[];try{const a=JSON.parse(localStorage.getItem('mias')||'[]');if(Array.isArray(a))mias=a.filter(r=>r&&typeof r==='object'&&!Array.isArray(r))}catch(e){}
 function historial(){
 const lo=new Map(regs.map(r=>[r.sid,r])),m=new Map(),ok=localStorage.getItem('miasOk');
 if(ok)mias.forEach(r=>m.set(r.sid,{...r,img:(lo.get(r.sid)||{}).img}));
