@@ -413,6 +413,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .load-subnav button{flex:1;min-height:42px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--mu);font-family:inherit;font-size:13px;font-weight:650;line-height:1.2}
 .load-subnav button.on{background:var(--accent);color:var(--gd);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 20%,transparent)}
 #loadRegisterPane,#loadHistoryPane{min-width:0}
+/* Mantener ocultas las subpantallas aunque su layout use CSS Grid */
+.data-management-grid.hide,.platform-pane-grid.hide{display:none!important}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est" role="status" aria-live="polite" aria-atomic="true"></span><button id="salir">Salir</button></div>
