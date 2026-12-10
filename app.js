@@ -87,13 +87,14 @@ const y=o.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,o.width,o.height);y
 return o;
 }
 async function ocrTexto(cs){
-if(!window.Tesseract) throw new Error('sin motor');
+if(!window.Tesseract)throw new Error('sin motor');
 const w=await Tesseract.createWorker('eng');
+try{
 await w.setParameters({tessedit_char_whitelist:'0123456789.,',tessedit_pageseg_mode:'11'});
 let t='';
 for(const c of [].concat(cs)){t+='\n'+(await w.recognize(c)).data.text}
-await w.terminate();
 return t;
+}finally{try{await w.terminate()}catch(e){}}
 }
 async function leer(img,d){
 const h=d==='horo',tg=h?'horo':'litros';chipT=tg;
