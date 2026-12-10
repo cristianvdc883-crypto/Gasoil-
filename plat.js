@@ -7,7 +7,7 @@ const baseDe=c=>{const h=iso(new Date());return c&&c.vence&&c.vence>h?c.vence:h}
 const sumDias=(b,d)=>{const x=new Date(b+'T00:00:00');x.setDate(x.getDate()+d);return iso(x)};
 const difDias=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
 function formFecha(c){
-return `<div style="margin-top:8px"><label for="fV" style="margin-top:0">Vence el</label><input id="fV" type="date" value="${c.vence||''}"><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="chip" data-a="fechaOk" data-c="${c.campo_id}">Guardar fecha</button><button class="chip" data-a="fechaSin" data-c="${c.campo_id}">Sin vencimiento</button><button class="chip" data-a="fechaNo">Cancelar</button></div></div>`;
+return `<div style="margin-top:8px"><label for="fV" style="margin-top:0">Vence el</label><input id="fV" type="date" value="${esc(c.vence||'')}"><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="chip" data-a="fechaOk" data-c="${esc(c.campo_id)}">Guardar fecha</button><button class="chip" data-a="fechaSin" data-c="${esc(c.campo_id)}">Sin vencimiento</button><button class="chip" data-a="fechaNo">Cancelar</button></div></div>`;
 }
 const montoDe=d=>COT?Math.round(AJ.precio*COT.v*d/30/100)*100:0;
 const hint=d=>COT?`USD ${(AJ.precio*d/30).toFixed(2)} × $ ${COT.v.toLocaleString('es-AR')}`:'Sin cotización: escribí el monto a mano.';
@@ -38,8 +38,8 @@ const sus=!c.activo,ven=!sus&&c.vence&&falta(c)<0;
 const est=sus?'sus':ven?'bad':'ok';
 const fe=c.vence?(ven?'Vencido ':'Vence ')+dd(c.vence+'T00:00:00'):'Sin vencimiento';
 const linea=(sus?'Suspendido · ':'')+fe+' · '+c.usuarios+'/'+c.max_devices+' usuarios'+(COT?' · '+peso(montoDe(30)):'');
-const menu=menuId===c.campo_id?`<div class="menu"><button data-a="usuarios" data-c="${c.campo_id}">Usuarios</button><button data-a="fecha" data-c="${c.campo_id}">Cambiar vencimiento</button><button data-a="${sus?'reactivar':'suspender'}" data-c="${c.campo_id}">${sus?'Reactivar':'Suspender'}</button><button class="del" data-a="borrar" data-c="${c.campo_id}" data-n="${esc(c.nombre)}">Borrar cuenta</button></div>`:'';
-return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div class="cli"><span class="dot ${est}"></span><div class="i"><b>${esc(c.nombre)}</b><small>${esc(c.patron||'')}</small><small class="${ven?'bad':''}">${linea}</small></div><button class="pay" data-a="pago" data-c="${c.campo_id}" aria-label="Registrar pago para ${esc(c.nombre)}">+ Pago</button><button class="ic" data-a="menu" data-c="${c.campo_id}" aria-label="Más opciones para ${esc(c.nombre)}" aria-haspopup="true" aria-expanded="${menuId===c.campo_id?'true':'false'}">⋮</button></div>${menu}${pagoId===c.campo_id?formPago(c.campo_id):''}${fechaId===c.campo_id?formFecha(c):''}</div>`;
+const menu=menuId===c.campo_id?`<div class="menu"><button data-a="usuarios" data-c="${esc(c.campo_id)}">Usuarios</button><button data-a="fecha" data-c="${esc(c.campo_id)}">Cambiar vencimiento</button><button data-a="${sus?'reactivar':'suspender'}" data-c="${esc(c.campo_id)}">${sus?'Reactivar':'Suspender'}</button><button class="del" data-a="borrar" data-c="${esc(c.campo_id)}" data-n="${esc(c.nombre)}">Borrar cuenta</button></div>`:'';
+return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div class="cli"><span class="dot ${est}"></span><div class="i"><b>${esc(c.nombre)}</b><small>${esc(c.patron||'')}</small><small class="${ven?'bad':''}">${linea}</small></div><button class="pay" data-a="pago" data-c="${esc(c.campo_id)}" aria-label="Registrar pago para ${esc(c.nombre)}">+ Pago</button><button class="ic" data-a="menu" data-c="${esc(c.campo_id)}" aria-label="Más opciones para ${esc(c.nombre)}" aria-haspopup="true" aria-expanded="${menuId===c.campo_id?'true':'false'}">⋮</button></div>${menu}${pagoId===c.campo_id?formPago(c.campo_id):''}${fechaId===c.campo_id?formFecha(c):''}</div>`;
 }
 function renderPlat(){
 resumenPrecio();
@@ -57,7 +57,7 @@ const act=d=>{$('gM').value=montoDe(d);$('gH').textContent=hint(d)};
 const d0=parseInt($('gN').value)||30;$('gV').value=sumDias(base,d0);act(d0);
 $('gN').oninput=()=>{const d=parseInt($('gN').value)||0;if(d>0)$('gV').value=sumDias(base,d);act(d)};
 $('gV').oninput=()=>{const d=difDias(base,$('gV').value);if(d>0){$('gN').value=d;act(d)}}}
-$('pPagos').innerHTML=PG.slice(0,50).map(x=>`<div class="row"><div style="flex:1"><b>${peso(+x.monto)}</b> · ${esc(x.campo)}<br><small>${esc(x.medio)} · +${x.dias} días${x.usd?' · USD '+(+x.usd).toFixed(2)+' a $ '+(+x.cotizacion).toLocaleString('es-AR'):''} · ${dd(x.creado)}${x.nota?' · '+esc(x.nota):''}</small></div><button class="x" data-x="${x.id}" aria-label="Anular pago de ${esc(x.campo)} por ${peso(+x.monto)}">🗑</button></div>`).join('')||'<div class="st">Todavía no hay pagos.</div>';
+$('pPagos').innerHTML=PG.slice(0,50).map(x=>`<div class="row"><div style="flex:1"><b>${peso(+x.monto)}</b> · ${esc(x.campo)}<br><small>${esc(x.medio)} · +${x.dias} días${x.usd?' · USD '+(+x.usd).toFixed(2)+' a $ '+(+x.cotizacion).toLocaleString('es-AR'):''} · ${dd(x.creado)}${x.nota?' · '+esc(x.nota):''}</small></div><button class="x" data-x="${esc(x.id)}" aria-label="Anular pago de ${esc(x.campo)} por ${peso(+x.monto)}">🗑</button></div>`).join('')||'<div class="st">Todavía no hay pagos.</div>';
 }
 $('pCrear').onclick=async()=>{
 if(sinRed())return;
