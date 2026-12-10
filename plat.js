@@ -1,5 +1,5 @@
 let CL=[],CD=[],PG=[],pagoId='',fechaId='',menuId='',AJ={precio:16,tipo:'oficial'},COT=null;
-try{COT=JSON.parse(localStorage.getItem('cot')||'null')}catch(e){}
+try{const q=JSON.parse(localStorage.getItem('cot')||'null');COT=q&&typeof q==='object'&&!Array.isArray(q)&&Number.isFinite(+q.v)&&+q.v>0?q:null}catch(e){COT=null}
 const peso=n=>'$ '+Math.round(n).toLocaleString('es-AR');
 const dd=s=>new Date(s).toLocaleDateString('es-AR');
 const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
@@ -24,8 +24,9 @@ if(!perfil||!perfil.dueno||!navigator.onLine)return;
 const [a,b,p,j]=await Promise.all([sb.rpc('dueno_clientes'),sb.rpc('dueno_codigos'),sb.rpc('dueno_pagos',{p_limit:200}),sb.rpc('dueno_ajustes')]);
 const er=a.error||b.error||p.error||j.error;
 if(er)return alert('No se pudo cargar: '+er.message);
+if(!Array.isArray(a.data)||!Array.isArray(b.data)||!Array.isArray(p.data)||!Array.isArray(j.data))return alert('El servidor devolvió datos incompletos. Volvé a intentar en unos minutos.');
 CL=a.data;CD=b.data;PG=p.data;
-j.data.forEach(x=>{if(x.clave==='precio_usd')AJ.precio=parseFloat(x.valor);if(x.clave==='tipo_dolar')AJ.tipo=x.valor});
+j.data.forEach(x=>{if(x&&x.clave==='precio_usd'){const v=parseFloat(x.valor);if(v>0)AJ.precio=v}if(x&&x.clave==='tipo_dolar'&&typeof x.valor==='string')AJ.tipo=x.valor});
 $('aPrecio').value=AJ.precio;$('aTipo').value=AJ.tipo;
 await traerCot();$('aCot').value=COT?COT.v:'';
 renderPlat();
