@@ -408,6 +408,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .account-subnav button.on{background:var(--accent);color:var(--gd)}
 #accountSubscription>.account-card,#accountHistory>.account-card{margin-top:12px}
 @media(max-width:520px){.account-subnav button{padding:10px 7px;font-size:12px}}
+/* Cargas: separar el registro del historial para evitar una pantalla larga */
+.load-subnav{display:flex;gap:8px;padding:5px;margin:0 0 16px;border:1px solid var(--bd);border-radius:13px;background:var(--card)}
+.load-subnav button{flex:1;min-height:42px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:650 13px/1.2 inherit}
+.load-subnav button.on{background:var(--accent);color:var(--gd);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 20%,transparent)}
+#loadRegisterPane,#loadHistoryPane{min-width:0}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
@@ -449,6 +454,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <p>Registrá el combustible de cada equipo de forma rápida y ordenada.</p>
  <div class="load-status"><span class="load-status-dot"></span> El registro queda guardado en este celular si no hay señal.</div>
 </div>
+<div class="load-subnav" role="group" aria-label="Secciones de cargas">
+ <button type="button" class="on" data-loadpane="registro">Nueva carga</button>
+ <button type="button" data-loadpane="historial">Historial</button>
+</div>
+<div id="loadRegisterPane">
 <div class="load-capture">
  <div class="load-capture-icon">▣</div>
  <div class="load-capture-copy"><b>Comenzar con una foto</b><span>Fotografiá el surtidor para facilitar la lectura de litros.</span></div>
@@ -474,7 +484,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <button class="big" id="guardar" style="margin-top:20px;padding:16px;font-size:17px">✔ GUARDAR CARGA</button>
  <button class="sec" id="cancel">Cancelar</button>
 </div>
+</div>
+<div id="loadHistoryPane" class="hide">
 <div class="card load-history"><div class="load-history-head"><div><div class="dashboard-kicker">ACTIVIDAD RECIENTE</div><h3>Mis cargas</h3><p>Últimos registros de este dispositivo.</p></div><span class="load-history-mark">↻</span></div><div id="lista"></div></div>
+</div>
 </section>
 <section id="v-resumen" class="hide">
 <div class="card dashboard-shell">
