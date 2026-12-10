@@ -48,9 +48,11 @@ function retorno(id){
     try{const x=await sb.rpc('estado_pedido',{p_id:id});if(x.error)fallo=true;else r=x.data&&x.data[0]}catch(e){fallo=true}
     if(r&&r.estado==='aprobado'){
       if(r.tipo==='nuevo'){
-        mostrar('<h3 style="margin:0;color:var(--g);font-size:20px">¡Pago acreditado!</h3><div class="st">Tu código de activación es:</div><div id="rtCod" style="font-size:28px;font-weight:700;letter-spacing:2px;margin:14px 0">'+r.codigo+'</div><button class="sec" id="rtCop">Copiar código</button><button class="big" id="rtSig" style="margin-top:12px;padding:16px;font-size:18px">Crear mi cuenta</button><div class="st">Guardalo: lo necesitás para crear tu cuenta. Si cerrás esta pantalla, podés volver a abrir este mismo link y lo vas a ver de nuevo.</div>');
-        box.querySelector('#rtCop').onclick=async()=>{try{await navigator.clipboard.writeText(r.codigo);alert('Código copiado')}catch(e){prompt('Copiá el código:',r.codigo)}};
-        box.querySelector('#rtSig').onclick=()=>{cerrar();const a=document.getElementById('aAct');if(a){a.value=r.codigo;a.scrollIntoView({block:'center'})}};
+        const codigo=String(r.codigo||'');
+        mostrar('<h3 style="margin:0;color:var(--g);font-size:20px">¡Pago acreditado!</h3><div class="st">Tu código de activación es:</div><div id="rtCod" style="font-size:28px;font-weight:700;letter-spacing:2px;margin:14px 0"></div><button class="sec" id="rtCop">Copiar código</button><button class="big" id="rtSig" style="margin-top:12px;padding:16px;font-size:18px">Crear mi cuenta</button><div class="st">Guardalo: lo necesitás para crear tu cuenta. Si cerrás esta pantalla, podés volver a abrir este mismo link y lo vas a ver de nuevo.</div>');
+        box.querySelector('#rtCod').textContent=codigo;
+        box.querySelector('#rtCop').onclick=async()=>{try{await navigator.clipboard.writeText(codigo);alert('Código copiado')}catch(e){prompt('Copiá el código:',codigo)}};
+        box.querySelector('#rtSig').onclick=()=>{cerrar();const a=document.getElementById('aAct');if(a){a.value=codigo;a.scrollIntoView({block:'center'})}};
       }else{
         mostrar('<h3 style="margin:0;color:var(--g);font-size:20px">¡Pago acreditado!</h3><div class="st" style="font-size:15px;margin:10px 0 14px">Tu suscripción ya se renovó.</div><button class="big" id="rtSig" style="padding:16px;font-size:18px">Continuar</button>');
         box.querySelector('#rtSig').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
