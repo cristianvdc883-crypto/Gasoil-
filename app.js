@@ -154,7 +154,7 @@ const nuevas=[];
 for(const r of a){
 if(!r||typeof r!=='object'||Array.isArray(r))continue;
 const l=Number(r.l),eq=typeof r.eq==='string'?r.eq.trim():'',fecha=typeof r.f==='string'?r.f:'';
-if(!(Number.isFinite(l)&&l>0)||!eq||!/^\\d{4}-\\d{2}-\\d{2}/.test(fecha)||!Number.isFinite(new Date(fecha).getTime()))continue;
+if(!(Number.isFinite(l)&&l>0)||!eq||!/^\d{4}-\d{2}-\d{2}/.test(fecha)||!Number.isFinite(new Date(fecha).getTime()))continue;
 const id=r.id==null?'':String(r.id);
 if(id&&ids.has(id))continue;
 let sid=typeof r.sid==='string'&&r.sid.trim()?r.sid.trim():crypto.randomUUID();
