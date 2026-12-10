@@ -30,8 +30,7 @@ function pintar(){
   let box=$('resDuenoBox');
   if(!box){
     box=document.createElement('div');box.id='resDuenoBox';
-    const a=$('alertasBox');
-    if(a)a.after(box);else card.insertBefore(box,card.firstChild);
+    card.appendChild(box);
     box.onclick=e=>{const b=e.target.closest('[data-p]');if(b){per=b.dataset.p;pintar()}};
   }
   const ls=panel().filter(r=>(!fSit||r.sitio===fSit)&&new Date(r.f).getTime()>=desde());
