@@ -1,7 +1,7 @@
 (function(){
 const KS='loteSel',KI='ingresoLote',SIN='__sin__';
 let sel=localStorage.getItem(KS)||'',per='todo';
-const norm=s=>(s||'').trim().toLowerCase();
+const norm=s=>String(s==null?'':s).trim().toLowerCase();
 const clave=r=>norm(r.lote)||SIN;
 const precio=()=>{const v=parseFloat(localStorage.getItem('precioLitro'));return v>0?v:0};
 const money=n=>'$ '+Math.round(n).toLocaleString('es-AR');
@@ -9,12 +9,12 @@ const litrosTxt=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+' L';
 const suma=l=>l.reduce((a,r)=>a+r.l,0);
 const cargasTxt=n=>n+(n===1?' carga':' cargas');
 const dia=f=>new Date(f).toLocaleDateString('es-AR');
-const ingresos=()=>{try{return JSON.parse(localStorage.getItem(KI)||'{}')}catch(e){return{}}};
+const ingresos=()=>{try{const x=JSON.parse(localStorage.getItem(KI)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch(e){return{}}};
 
 function listaLotes(){
   const m=new Map();
   panel().forEach(r=>{
-    const k=clave(r),e=m.get(k)||{k,n:k===SIN?'(sin lote)':r.lote.trim(),u:''};
+    const k=clave(r),e=m.get(k)||{k,n:k===SIN?'(sin lote)':String(r.lote||'').trim(),u:''};
     if(r.f>e.u)e.u=r.f;
     m.set(k,e);
   });
