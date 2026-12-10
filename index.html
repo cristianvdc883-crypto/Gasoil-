@@ -268,6 +268,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .platform-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.platform-input-grid>div{min-width:0}.platform-cot-row{display:flex;gap:9px;align-items:stretch}.platform-cot-row input{min-width:0;flex:1}.platform-cot-row button{flex:none;white-space:nowrap}.platform-summary{margin:12px 0!important;padding:10px 12px;border-radius:10px;background:var(--bg)}.platform-activation .data-note{margin-bottom:15px}.platform-help{display:block;margin-top:5px;color:var(--mu);font-size:11px}.platform-subhead{padding-top:15px;margin-top:16px;border-top:1px solid var(--bd)}.platform-subhead h4{font-size:14px;color:var(--tx);margin:0 0 4px}.platform-subhead p{font-size:12px;margin-bottom:9px}
 #v-plat #pCodigos,#v-plat #pVence,#v-plat #pClientes,#v-plat #pPagos{min-width:0;overflow-wrap:anywhere}#v-plat #pTotal{padding:10px 12px;border-radius:10px;background:var(--bg);margin-bottom:10px}
 @media(max-width:520px){.platform-input-grid{grid-template-columns:1fr;gap:4px}.platform-cot-row{gap:7px}.platform-cot-row button{padding:0 10px!important;font-size:12px}.platform-card-head{margin-bottom:13px}}
+
+/* Mi cuenta: estado de suscripción y pagos claros */
+.account-heading{margin:4px 2px 20px}.account-heading h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}.account-heading p{margin:0;color:var(--mu);font-size:13px;line-height:1.5}
+#v-cuenta .account-card{padding:clamp(17px,2.5vw,24px);border-radius:17px;margin-top:14px;border:1px solid var(--bd);box-shadow:0 3px 14px rgba(20,45,25,.035)}#v-cuenta .account-card h3{font-size:17px;letter-spacing:-.2px;text-transform:none;color:var(--tx);margin:0 0 10px}.account-section-kicker{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--g);margin-bottom:5px}.account-section-title{margin-bottom:12px!important}
+#v-cuenta #cEstado{border-left:4px solid var(--g)}#v-cuenta #cEstado .st,#v-cuenta #cMonto .st,#v-cuenta #cPagar .st,#v-cuenta #cContacto .st{line-height:1.6}#v-cuenta #cMonto>div:nth-child(2){letter-spacing:-.7px;color:var(--gd)}#v-cuenta #cPagar .row{align-items:center;padding:13px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin:12px 0}#v-cuenta #cPagar .big{width:100%;min-height:54px}#v-cuenta #cPagos .row{padding:12px 0;border-top:1px solid var(--bd)}#v-cuenta #cPagos .row:first-child{border-top:0}#v-cuenta #cContacto a{color:var(--gd);font-weight:650}#v-cuenta .account-alert{padding:16px;border-radius:14px;background:var(--card)}
+@media(max-width:520px){#v-cuenta .account-card{padding:16px!important}}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
@@ -377,12 +383,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">COBRANZAS</div><h3>Pagos</h3><p>Resumen de ingresos y movimientos de pago.</p></div><span class="platform-icon">↗</span></div><div id="pTotal" class="st"></div><div id="pPagos"></div></div>
 </section>
 <section id="v-cuenta" class="hide">
-<div id="cBanner" class="card hide" style="margin-top:0;border-color:#c62828"></div>
-<div class="card" id="cEstado"></div>
-<div class="card" id="cMonto"></div>
-<div class="card" id="cPagar"></div>
-<div class="card"><h3 style="margin-top:0">Mis pagos</h3><div id="cPagos"></div></div>
-<div class="card" id="cContacto"></div>
+<div class="account-heading"><div class="dashboard-kicker">MI SUSCRIPCIÓN</div><h2>Mi cuenta</h2><p>Consultá el estado de tu servicio, el importe y tus pagos.</p></div>
+<div id="cBanner" class="card hide account-alert" style="margin-top:0;border-color:#c62828"></div>
+<div class="card account-card account-status" id="cEstado"></div>
+<div class="card account-card" id="cMonto"></div>
+<div class="card account-card account-payment" id="cPagar"></div>
+<div class="card account-card"><div class="account-section-kicker">HISTORIAL</div><h3 class="account-section-title">Mis pagos</h3><div id="cPagos"></div></div>
+<div class="card account-card" id="cContacto"></div>
 </section>
 <section id="v-datos" class="hide">
 <div class="data-heading"><div class="dashboard-kicker">CONFIGURACIÓN Y CONTROL</div><h2>Datos del campo</h2><p>Administrá tu equipo, el combustible y las herramientas de respaldo desde un solo lugar.</p></div>
