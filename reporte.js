@@ -53,8 +53,8 @@ function pintar(){
   const datos=panel().filter(r=>clave(r)===sel&&(!fSit||r.sitio===fSit)&&(per==='todo'||r.f.startsWith(mesAct))).sort((a,b)=>a.f.localeCompare(b.f));
   const tot=suma(datos),p=precio();
   const opts=ls.map(x=>`<option value="${esc(x.k)}" ${x.k===sel?'selected':''}>${esc(x.n)}</option>`).join('');
-  let html=`<h3 style="margin-top:0">Reporte por lote</h3><label style="margin-top:0">Lote o trabajo</label><select id="lrSel">${opts}</select>`
-    +`<label>Período</label><select id="lrPer"><option value="todo" ${per==='todo'?'selected':''}>Todo el historial</option><option value="mes" ${per==='mes'?'selected':''}>Este mes</option></select>`;
+  let html=`<h3 style="margin-top:0">Reporte por lote</h3><label for="lrSel" style="margin-top:0">Lote o trabajo</label><select id="lrSel">${opts}</select>`
+    +`<label for="lrPer">Período</label><select id="lrPer"><option value="todo" ${per==='todo'?'selected':''}>Todo el historial</option><option value="mes" ${per==='mes'?'selected':''}>Este mes</option></select>`;
   if(!datos.length){
     html+='<div class="st" style="margin-top:12px">No hay cargas de este lote en el período elegido.</div>';
   }else{
@@ -63,7 +63,7 @@ function pintar(){
       +`<h3>Máquina y maquinista</h3>${filas(datos,r=>r.eq+' · '+(r.quien||'?'),false)}`
       +`<h3>Por máquina</h3>${filas(datos,r=>r.eq,true)}`;
     const ing=ingresos()[sel]||'';
-    html+=`<label>Lo que cobrás por este trabajo ($)</label><input id="lrIng" type="number" inputmode="decimal" value="${ing}" placeholder="Opcional">`;
+    html+=`<label for="lrIng">Lo que cobrás por este trabajo ($)</label><input id="lrIng" type="number" inputmode="decimal" value="${ing}" placeholder="Opcional">`;
     if(ing>0){
       html+=p?`<div class="st" style="font-size:15px;margin-top:8px">Cobro ${money(ing)} − gasoil ${money(tot*p)} = <b style="color:${ing-tot*p<0?'#c62828':'var(--g)'}">${ing-tot*p<0?'pérdida de ':'queda '}${money(Math.abs(ing-tot*p))}</b><br>Solo descuenta el gasoil: no incluye semillas, mano de obra ni otros costos.</div>`
         :'<div class="st" style="margin-top:8px">Poné el precio del litro (en el Resumen, más arriba) para ver el resultado.</div>';
