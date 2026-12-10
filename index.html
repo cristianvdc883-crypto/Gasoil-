@@ -478,7 +478,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <label for="aCampo">Nombre del campo</label><input id="aCampo" placeholder="Ej: La Eufemia">
 <label class="auth-terms"><input id="aAcepto" type="checkbox" aria-required="true"><span>Acepto los <a href="terminos.html" target="_blank">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank">Política de privacidad</a>.</span></label>
 <button class="sec auth-register-button" id="aReg">Crear cuenta</button>
-<div class="st" id="aMsg" aria-live="polite"></div>
+<div class="st" id="aMsg" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 </section>
 <section id="v-nueva" class="hide">
@@ -488,7 +488,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <label for="nPass">Contraseña nueva</label><input id="nPass" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
 <label for="nPass2">Repetir contraseña</label><input id="nPass2" type="password" minlength="6" autocomplete="new-password" placeholder="Volvé a escribirla">
 <button class="big" id="nGuardar" style="margin-top:18px;padding:16px;font-size:17px">GUARDAR CONTRASEÑA</button>
-<div class="st" id="nMsg" aria-live="polite"></div>
+<div class="st" id="nMsg" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 </section>
 <section id="v-cargar" class="hide">
