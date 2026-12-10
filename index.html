@@ -186,6 +186,41 @@ button:disabled{opacity:.5;cursor:not-allowed}
  #v-auth,#v-nueva{padding-top:12px}
  #v-auth>.card,#v-nueva>.card{padding:18px}
 }
+
+/* Panel principal: nueva presentación usando exclusivamente los datos y controles existentes */
+.dashboard-shell{padding:clamp(16px,2.5vw,28px)!important;background:transparent;border:0;box-shadow:none}
+.dashboard-heading{margin:2px 0 22px}
+.dashboard-kicker,.dashboard-panel-label{font-size:11px;font-weight:800;letter-spacing:1.15px;color:var(--g)}
+.dashboard-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}
+.dashboard-heading p{margin:0;color:var(--mu);font-size:14px}
+.dashboard-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:stretch}
+.dashboard-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.dashboard-panel{min-width:0;padding:20px;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 4px 16px rgba(20,45,25,.045)}
+.dashboard-panel h3{margin:8px 0 10px;text-transform:none;letter-spacing:-.15px;font-size:16px;color:var(--tx)}
+.dashboard-panel label{margin-top:13px}
+.dashboard-period{background:linear-gradient(145deg,var(--card),var(--accent))}
+.dashboard-period .dashboard-total{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.7px;line-height:1.2;color:var(--gd);margin-top:18px}
+.dashboard-note{font-size:12px;color:var(--mu);line-height:1.5;margin-top:5px}
+.dashboard-stock #stockBox h3{margin:0 0 10px;font-size:15px}
+.dashboard-stock #stockBox .row{padding:13px 2px}
+.dashboard-stock #stockBox .row b:last-child{font-size:clamp(18px,2vw,22px)!important;color:var(--gd);font-weight:800}
+.dashboard-breakdown .row{padding:12px 4px}
+.dashboard-history{margin-top:16px}
+.dashboard-history h3{margin-bottom:4px}
+.dashboard-history #listaC{margin-top:10px}
+#v-resumen #alertasBox,#v-resumen #resDuenoBox,#v-resumen #repLoteBox{padding:18px 20px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 4px 16px rgba(20,45,25,.04)}
+#v-resumen #alertasBox h3,#v-resumen #resDuenoBox h3,#v-resumen #repLoteBox h3{margin-top:0}
+#v-resumen #resDuenoBox,#v-resumen #repLoteBox{border-top:1px solid var(--bd)}
+#v-resumen .dashboard-shell>.dashboard-heading{padding:2px 2px 0}
+@media(max-width:680px){
+ .dashboard-shell{padding:4px!important}
+ .dashboard-overview,.dashboard-breakdown{grid-template-columns:minmax(0,1fr);gap:12px}
+ .dashboard-panel{padding:17px;border-radius:16px}
+ .dashboard-heading{margin:4px 2px 17px}
+ .dashboard-history{margin-top:12px}
+ #v-resumen #alertasBox,#v-resumen #resDuenoBox,#v-resumen #repLoteBox{padding:15px;margin-bottom:12px}
+}
+
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
@@ -236,14 +271,40 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="card"><h3 style="margin-top:0">Mis cargas (historial)</h3><div id="lista"></div></div>
 </section>
 <section id="v-resumen" class="hide">
-<div class="card">
-<div id="stockBox"></div>
-<label>Mes</label><select id="mes"></select>
-<div id="fBox" class="hide"><label>Campo</label><select id="fSitio"></select></div>
-<div id="resTot" class="st"></div>
-<h3>Por maquinista (y su equipo)</h3><div id="porQ"></div>
-<h3>Por lote / labor</h3><div id="porLote"></div>
-<h3>Cargas del mes (editar o borrar)</h3><div id="listaC"></div>
+<div class="card dashboard-shell">
+<div class="dashboard-heading">
+  <div class="dashboard-kicker">CONTROL DE COMBUSTIBLE</div>
+  <h2>Panel de control</h2>
+  <p>Un resumen claro del movimiento de gasoil de tu campo.</p>
+</div>
+<div class="dashboard-overview">
+  <div class="dashboard-panel dashboard-period">
+    <div class="dashboard-panel-label">ACTIVIDAD DEL PERÍODO</div>
+    <label for="mes">Período</label><select id="mes"></select>
+    <div id="fBox" class="hide"><label for="fSitio">Campo</label><select id="fSitio"></select></div>
+    <div id="resTot" class="dashboard-total st"></div>
+    <div class="dashboard-note">Cargas registradas en el período seleccionado.</div>
+  </div>
+  <div class="dashboard-panel dashboard-stock">
+    <div id="stockBox"></div>
+  </div>
+</div>
+<div class="dashboard-breakdown">
+  <div class="dashboard-panel">
+    <div class="dashboard-panel-label">RENDIMIENTO</div>
+    <h3>Por maquinista y equipo</h3><div id="porQ"></div>
+  </div>
+  <div class="dashboard-panel">
+    <div class="dashboard-panel-label">TRAZABILIDAD</div>
+    <h3>Por lote / labor</h3><div id="porLote"></div>
+  </div>
+</div>
+<div class="dashboard-panel dashboard-history">
+  <div class="dashboard-panel-label">MOVIMIENTOS</div>
+  <h3>Cargas del período</h3>
+  <div class="dashboard-note">Podés editar o borrar las cargas sincronizadas.</div>
+  <div id="listaC"></div>
+</div>
 </div>
 </section>
 <section id="v-plat" class="hide">
