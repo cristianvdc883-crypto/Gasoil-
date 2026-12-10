@@ -15,6 +15,12 @@ const fmtF=f=>new Date(f).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'s
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.querySelectorAll('[data-dpane]').forEach(b=>b.onclick=()=>mostrarDatosPane(b.dataset.dpane));
 document.querySelectorAll('[data-ppane]').forEach(b=>b.onclick=()=>mostrarPlatPane(b.dataset.ppane));
+document.querySelectorAll('[data-apane]').forEach(b=>b.onclick=()=>mostrarCuentaPane(b.dataset.apane));
+function mostrarCuentaPane(p){
+ $('accountSubscription').classList.toggle('hide',p!=='suscripcion');
+ $('accountHistory').classList.toggle('hide',p!=='historial');
+ document.querySelectorAll('[data-apane]').forEach(b=>b.classList.toggle('on',b.dataset.apane===p));
+}
 function mostrarPlatPane(p){
  $('platformConfig').classList.toggle('hide',p!=='configuracion');
  $('platformClients').classList.toggle('hide',p!=='clientes');
@@ -29,7 +35,7 @@ function show(v){
 document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
 if(v==='plat'){mostrarPlatPane('configuracion');pintarPlat()}
-if(v==='cuenta')pintarCuenta();
+if(v==='cuenta'){mostrarCuentaPane('suscripcion');pintarCuenta()}
 if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){mostrarDatosPane('gestion');renderInfo();sync().then(renderInfo)}
 }
 function openForm(){
