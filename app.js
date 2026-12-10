@@ -358,7 +358,11 @@ if(!cc.error&&!cc.data){errSync=' · ⚠ cuenta vencida o suspendida';if(perfil.
 const pend=regs.filter(r=>!r.ok);
 if(pend.length){
 const {error}=await sb.from('cargas').upsert(pend.map(r=>({sync_id:r.sid,campo_id:perfil.campo_id,user_id:perfil.id,maquina:r.eq,sitio_id:r.sitio_id||null,litros:r.l,horometro:r.h||null,lote:r.lote||null,lat:r.lat??null,lng:r.lng??null,created_at:new Date(r.f).toISOString()})),{onConflict:'sync_id',ignoreDuplicates:true});
-if(!error){pend.forEach(r=>r.ok=1);persist();errSync=''}else errSync=/fetch|network/i.test(String(error.message))?'':' · ⚠ '+String(error.message).slice(0,40);
+if(!error){
+pend.forEach(r=>r.ok=1);
+if(persist())errSync='';
+else{pend.forEach(r=>r.ok=0);errSync=' · ⚠ no se pudo guardar el estado local; se reintentará la sincronización'}
+}else errSync=/fetch|network/i.test(String(error.message))?'':' · ⚠ '+String(error.message).slice(0,40);
 }
 await bajarSitios();
 await bajarEquipos();
