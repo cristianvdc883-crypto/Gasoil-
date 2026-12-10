@@ -420,8 +420,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="auth-heading"><div class="dashboard-kicker">GASOIL CAMPO</div><h2>Tu campo, bajo control.</h2><p>Ingresá a tu cuenta o registrá un nuevo campo para empezar.</p></div>
 <div class="card auth-card">
 <div class="auth-card-head"><span class="auth-icon">↗</span><div><div class="dashboard-kicker">ACCESO</div><h3>Ingresar a Gasoil Campo</h3><p>Usá el email y la contraseña de tu cuenta.</p></div></div>
-<label for="aMail">Email</label><input id="aMail" type="email" autocomplete="username" placeholder="tu@email.com">
-<label for="aPass">Contraseña</label><input id="aPass" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+<label for="aMail">Email</label><input id="aMail" type="email" aria-required="true" autocomplete="username" placeholder="tu@email.com">
+<label for="aPass">Contraseña</label><input id="aPass" type="password" aria-required="true" autocomplete="current-password" placeholder="Tu contraseña">
 <button class="big" id="aIng" style="margin-top:16px;padding:16px;font-size:17px">INGRESAR</button>
 <button class="sec" id="aOlvide">Olvidé mi contraseña</button>
 <div class="st auth-help">Si no recordás tu clave, podés solicitar un enlace para crear una nueva.</div>
@@ -432,7 +432,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="auth-divider"><span>O BIEN, SI SOS EL PATRÓN</span></div>
 <label for="aAct">Código de activación</label><input id="aAct" placeholder="Código entregado al contratar" autocapitalize="characters" autocomplete="off">
 <label for="aCampo">Nombre del campo</label><input id="aCampo" placeholder="Ej: La Eufemia">
-<label class="auth-terms"><input id="aAcepto" type="checkbox"><span>Acepto los <a href="terminos.html" target="_blank">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank">Política de privacidad</a>.</span></label>
+<label class="auth-terms"><input id="aAcepto" type="checkbox" aria-required="true"><span>Acepto los <a href="terminos.html" target="_blank">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank">Política de privacidad</a>.</span></label>
 <button class="sec auth-register-button" id="aReg">Crear cuenta</button>
 <div class="st" id="aMsg" aria-live="polite"></div>
 </div>
@@ -470,11 +470,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="load-form-head"><div class="dashboard-kicker">DETALLE DE LA OPERACIÓN</div><h3>Datos de la carga</h3><p>Completá los datos y revisalos antes de guardar.</p></div>
  <img class="prev" id="prev" alt="">
  <div class="st" id="st"></div>
- <div class="load-field-primary"><label for="litros">Litros cargados</label><div class="load-litres-wrap"><input id="litros" type="number" inputmode="decimal" step="0.01" placeholder="0.00"><span>L</span></div><div class="chips" id="chips"></div></div>
+ <div class="load-field-primary"><label for="litros">Litros cargados</label><div class="load-litres-wrap"><input id="litros" type="number" aria-required="true" inputmode="decimal" step="0.01" placeholder="0.00"><span>L</span></div><div class="chips" id="chips"></div></div>
  <div id="sitioBox" class="hide"><label for="sitioSel">Campo</label><select id="sitioSel"></select></div>
  <label for="equipo">Equipo</label>
- <select id="equipoSel" class="hide" aria-label="Seleccionar equipo"> </select>
- <input id="equipo" list="equipos" placeholder="Ej: Tractor JD 6110" autocomplete="off">
+ <select id="equipoSel" aria-required="true" class="hide" aria-label="Seleccionar equipo"> </select>
+ <input id="equipo" aria-required="true" list="equipos" placeholder="Ej: Tractor JD 6110" autocomplete="off">
  <datalist id="equipos"></datalist>
  <div class="two load-optional">
   <div><label for="horo">Horómetro (opcional)</label><input id="horo" type="number" inputmode="decimal" step="0.1" placeholder="Horas"><button class="chip" id="leerH" type="button" style="margin-top:6px">📷 Leer horómetro</button></div>
