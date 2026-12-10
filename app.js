@@ -272,7 +272,7 @@ $('ocrst').textContent=localStorage.getItem('ocr_ok')?'Listo ✔ El OCR ya deber
 $('info').textContent=`${regs.length} cargas guardadas en este celular. Si borrás los datos del navegador, se pierden: hacé backup seguido.`;
 }
 const aMsg=t=>$('aMsg').textContent=t;
-let errSync='';
+let errSync='',syncEnCurso=false,syncPendiente=false;
 const loc=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
 function panel(){const s=new Set(remoto.filas.map(r=>r.sid));return remoto.filas.concat(regs.filter(r=>!s.has(r.sid)).map(r=>({...r,quien:perfil?((perfil.email||'').split('@')[0]||'yo'):'yo',sitio:r.sitio_id})))}
 async function cargarPerfil(u){
@@ -350,6 +350,8 @@ localStorage.setItem('remoto',JSON.stringify(remoto));
 }
 async function sync(){
 if(!sb||!perfil||!navigator.onLine||perfil.bloq)return renderEstado();
+if(syncEnCurso){syncPendiente=true;return}
+syncEnCurso=true;
 try{
 const q=await sb.from('profiles').select('baja').eq('id',perfil.id).maybeSingle();
 if(q.data&&q.data.baja){alert('El patrón dio de baja tu acceso a este campo.');regs=[];persist();$('salir').click();return}
@@ -380,6 +382,10 @@ await bajarMias();
 if(perfil.rol==='ADMIN'){await bajarPanel();await bajarStock()}
 }catch(e){errSync=' · ⚠ '+String(e&&e.message||'No se pudo sincronizar').slice(0,40)}
 render();renderEstado();
+}finally{
+syncEnCurso=false;
+if(syncPendiente){syncPendiente=false;queueMicrotask(sync)}
+}
 }
 $('salir').onclick=async()=>{
 const n=regs.filter(r=>!r.ok).length;
