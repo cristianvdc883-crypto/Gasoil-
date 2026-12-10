@@ -25,7 +25,7 @@ function filas(list,k){
 }
 
 function pintar(){
-  const card=document.querySelector('#v-resumen .card');
+  const card=document.querySelector('#v-informes .reports-card');
   if(!card)return;
   let box=$('resDuenoBox');
   if(!box){
