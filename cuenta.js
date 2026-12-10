@@ -4,14 +4,15 @@ let CU=null,COTC=null,errC='';
 try{const c=JSON.parse(localStorage.getItem('cuenta')||'null');CU=c&&typeof c==='object'&&!Array.isArray(c)?c:null;if(CU)CU.pagos=Array.isArray(CU.pagos)?CU.pagos.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[]}catch(e){CU=null}
 try{const q=JSON.parse(localStorage.getItem('cotc')||'null');COTC=q&&typeof q==='object'&&!Array.isArray(q)&&Number.isFinite(+q.v)&&+q.v>0?q:null}catch(e){COTC=null}
 const pesoC=n=>'$ '+Math.round(n).toLocaleString('es-AR');
-const ddC=s=>new Date(s).toLocaleDateString('es-AR');
+const ddC=s=>{const d=new Date(s);return Number.isFinite(d.getTime())?d.toLocaleDateString('es-AR'):'Fecha no disponible'};
 const hoyC=()=>{const x=new Date();x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
 const difC=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
-const montoC=()=>CU&&COTC?Math.round(+CU.precio_usd*COTC.v/100)*100:0;
+const montoC=()=>{const p=Number(CU&&CU.precio_usd),v=Number(COTC&&COTC.v);return Number.isFinite(p)&&p>0&&Number.isFinite(v)&&v>0?Math.round(p*v/100)*100:0};
 function estadoC(c){
 if(!c)return{t:'',col:'#777',m:''};
 if(c.activo===false)return{t:'SUSPENDIDA',col:'#c62828',m:'Tu cuenta está suspendida. Pagá y avisanos para reactivarla.'};
 if(!c.vence)return{t:'ACTIVA',col:'#1e9e4a',m:'Sin fecha de vencimiento.'};
+const fecha=new Date(c.vence+'T00:00:00');if(!Number.isFinite(fecha.getTime()))return{t:'REVISAR FECHA',col:'#e08a00',m:'La fecha de vencimiento no es válida. Actualizá los datos o contactá al administrador.'};
 const d=difC(hoyC(),c.vence),f=ddC(c.vence+'T00:00:00');
 if(d<0)return{t:'VENCIDA',col:'#c62828',m:'Venció el '+f+' (hace '+(-d)+' días).'};
 if(d<=7)return{t:'POR VENCER',col:'#e08a00',m:'Vence el '+f+(d===0?' (hoy).':' (en '+d+' días).')};
