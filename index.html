@@ -514,17 +514,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="load-form-head"><div class="dashboard-kicker">DETALLE DE LA OPERACIÓN</div><h3>Datos de la carga</h3><p>Completá los datos y revisalos antes de guardar.</p></div>
  <img class="prev" id="prev" alt="">
  <div class="st" id="st" role="status" aria-live="polite" aria-atomic="true"></div>
- <div class="load-field-primary"><label for="litros">Litros cargados</label><div class="load-litres-wrap"><input id="litros" type="number" aria-required="true" inputmode="decimal" step="0.01" placeholder="0.00"><span>L</span></div><div class="chips" id="chips"></div></div>
+ <div class="load-field-primary"><label for="litros">Litros cargados</label><div class="load-litres-wrap"><input id="litros" type="number" aria-required="true" required min="0.01" inputmode="decimal" step="0.01" placeholder="0.00"><span>L</span></div><div class="chips" id="chips"></div></div>
  <div id="sitioBox" class="hide"><label for="sitioSel">Campo</label><select id="sitioSel"></select></div>
  <label for="equipo">Equipo</label>
  <select id="equipoSel" aria-required="true" class="hide" aria-label="Seleccionar equipo"> </select>
  <input id="equipo" aria-required="true" list="equipos" placeholder="Ej: Tractor JD 6110" autocomplete="off">
  <datalist id="equipos"></datalist>
  <div class="two load-optional">
-  <div><label for="horo">Horómetro (opcional)</label><input id="horo" type="number" inputmode="decimal" step="0.1" placeholder="Horas"><button class="chip" id="leerH" type="button" style="margin-top:6px">📷 Leer horómetro</button></div>
+  <div><label for="horo">Horómetro (opcional)</label><input id="horo" type="number" min="0" inputmode="decimal" step="0.1" placeholder="Horas"><button class="chip" id="leerH" type="button" style="margin-top:6px">📷 Leer horómetro</button></div>
   <div><label for="lote">Lote / labor (opcional)</label><input id="lote" list="lotes" placeholder="Ej: Lote 3 siembra" autocomplete="off"><datalist id="lotes"></datalist></div>
  </div>
- <label for="fecha">Fecha y hora</label><input id="fecha" type="datetime-local">
+ <label for="fecha">Fecha y hora</label><input id="fecha" type="datetime-local" required>
  <button class="big" id="guardar" style="margin-top:20px;padding:16px;font-size:17px">✔ GUARDAR CARGA</button>
  <button class="sec" id="cancel">Cancelar</button>
 </div>
