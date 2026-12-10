@@ -79,7 +79,7 @@ const n=e.target.dataset.n,s=e.target.dataset.s;
 if(!n||!confirm('¿Quitar "'+n+'" de la lista?')||sinRed())return;
 let q=sb.from('equipos').delete().eq('campo_id',perfil.campo_id).eq('nombre',n);
 q=s?q.eq('sitio_id',s):q.is('sitio_id',null);
-await q;bajarEquipos();
+const {error}=await q;if(error)return alert('No se pudo quitar el equipo: '+error.message);await bajarEquipos();
 };
 
 function porQuien(l){
@@ -141,7 +141,7 @@ bajarStock();
 
 function pintarMiembros(){
 const ms=(remoto.miembros||[]).filter(x=>x&&x.id);
-$('listaM').innerHTML=ms.map(x=>`<div class="row"><div style="flex:1"><b>${esc(x.nombre||x.email.split('@')[0])}</b>${x.baja?' · <small>de baja</small>':''}<br><small>${esc(x.email)} · ${x.rol==='ADMIN'?'Patrón':'Maquinista'}</small></div>${x.rol==='ADMIN'?'':`<button class="x" data-u="e" data-i="${x.id}" aria-label="Editar nombre de ${esc(x.nombre||x.email)}">✏️</button><button class="x" data-u="${x.baja?'a':'b'}" data-i="${x.id}" aria-label="${x.baja?'Reactivar acceso de ':'Dar de baja a '}${esc(x.nombre||x.email)}">${x.baja?'↩️':'🗑'}</button>`}</div>`).join('');
+$('listaM').innerHTML=ms.map(x=>`<div class="row"><div style="flex:1"><b>${esc(x.nombre||((x.email||'').split('@')[0])||'Usuario')}</b>${x.baja?' · <small>de baja</small>':''}<br><small>${esc(x.email||'Sin email')} · ${x.rol==='ADMIN'?'Patrón':'Maquinista'}</small></div>${x.rol==='ADMIN'?'':`<button class="x" data-u="e" data-i="${x.id}" aria-label="Editar nombre de ${esc(x.nombre||x.email)}">✏️</button><button class="x" data-u="${x.baja?'a':'b'}" data-i="${x.id}" aria-label="${x.baja?'Reactivar acceso de ':'Dar de baja a '}${esc(x.nombre||x.email)}">${x.baja?'↩️':'🗑'}</button>`}</div>`).join('');
 }
 $('listaM').onclick=async e=>{
 const u=e.target.dataset.u,i=e.target.dataset.i;if(!u||sinRed())return;
