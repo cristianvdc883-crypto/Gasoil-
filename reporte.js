@@ -63,7 +63,7 @@ function pintar(){
       +`<h3>Máquina y maquinista</h3>${filas(datos,r=>r.eq+' · '+(r.quien||'?'),false)}`
       +`<h3>Por máquina</h3>${filas(datos,r=>r.eq,true)}`;
     const ing=ingresos()[sel]||'';
-    html+=`<label for="lrIng">Lo que cobrás por este trabajo ($)</label><input id="lrIng" type="number" inputmode="decimal" value="${ing}" placeholder="Opcional">`;
+    html+=`<label for="lrIng">Lo que cobrás por este trabajo ($)</label><input id="lrIng" type="number" inputmode="decimal" value="${esc(ing)}" placeholder="Opcional">`;
     if(ing>0){
       html+=p?`<div class="st" style="font-size:15px;margin-top:8px">Cobro ${money(ing)} − gasoil ${money(tot*p)} = <b style="color:${ing-tot*p<0?'#c62828':'var(--g)'}">${ing-tot*p<0?'pérdida de ':'queda '}${money(Math.abs(ing-tot*p))}</b><br>Solo descuenta el gasoil: no incluye semillas, mano de obra ni otros costos.</div>`
         :'<div class="st" style="margin-top:8px">Poné el precio del litro (en el Resumen, más arriba) para ver el resultado.</div>';
