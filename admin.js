@@ -30,17 +30,20 @@ $('eqSitio').value=v;
 async function bajarSitios(){
 const {data,error}=await sb.from('sitios').select('id,nombre').eq('campo_id',perfil.campo_id).order('nombre');
 if(error)return falla('campos',error);
-sitios=data;localStorage.setItem('sitios',JSON.stringify(sitios));pintarEq();
+if(!Array.isArray(data))return falla('campos',new Error('respuesta inválida'));
+sitios=data.filter(x=>x&&typeof x==='object'&&typeof x.id==='string');localStorage.setItem('sitios',JSON.stringify(sitios));pintarEq();
 }
 async function bajarEquipos(){
 const {data,error}=await sb.from('equipos').select('nombre,sitio_id').eq('campo_id',perfil.campo_id).order('nombre');
 if(error)return falla('equipos',error);
-listaEq=data.map(x=>({n:x.nombre,s:x.sitio_id}));localStorage.setItem('equipos',JSON.stringify(listaEq));pintarEq();
+if(!Array.isArray(data))return falla('equipos',new Error('respuesta inválida'));
+listaEq=data.filter(x=>x&&typeof x==='object'&&typeof x.nombre==='string').map(x=>({n:x.nombre,s:x.sitio_id||null}));localStorage.setItem('equipos',JSON.stringify(listaEq));pintarEq();
 }
 async function bajarStock(){
 const {data,error}=await sb.rpc('stock_sitios');
 if(error)return falla('stock',error);
-stock={};data.forEach(x=>stock[x.sitio_id]=+x.litros);localStorage.setItem('stock',JSON.stringify(stock));pintarSitios();bajarIngresos();
+if(!Array.isArray(data))return falla('stock',new Error('respuesta inválida'));
+stock={};data.filter(x=>x&&typeof x==='object'&&x.sitio_id).forEach(x=>{const l=Number(x.litros);if(Number.isFinite(l))stock[x.sitio_id]=l});localStorage.setItem('stock',JSON.stringify(stock));pintarSitios();bajarIngresos();
 }
 $('sitioSel').onchange=e=>{localStorage.setItem('sitio',e.target.value);pintarEq()};
 $('addSitio').onclick=async()=>{
@@ -125,7 +128,7 @@ editSid='';await bajarPanel();await bajarStock();renderRes();
 };
 async function bajarIngresos(){
 const {data,error}=await sb.from('ingresos').select('id,sitio_id,litros,created_at').order('created_at',{ascending:false}).limit(20);
-if(error)return falla('movimientos',error);ingr=data;pintarIng();
+if(error)return falla('movimientos',error);if(!Array.isArray(data))return falla('movimientos',new Error('respuesta inválida'));ingr=data.filter(x=>x&&typeof x==='object');pintarIng();
 }
 function pintarIng(){
 $('listaIng').innerHTML=ingr.map(x=>`<div class="row"><div><b>${x.litros>0?'+':''}${Math.round(x.litros)} L</b> · ${esc(nSit(x.sitio_id))}<br><small>${fmtF(x.created_at)}</small></div><button class="x" data-m="${esc(x.id)}" aria-label="Eliminar movimiento de cisterna: ${Math.round(x.litros)} litros, ${fmtF(x.created_at)} en ${esc(nSit(x.sitio_id))}">🗑</button></div>`).join('')||'<div class="st">Sin movimientos.</div>';
