@@ -426,6 +426,31 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #listaC div[style*="display:flex"][style*="margin-top:10px"]{flex-wrap:wrap}
 #listaC div[style*="display:flex"][style*="margin-top:10px"] button{flex:1 1 120px;min-width:0;min-height:42px;white-space:normal}
 @media(max-width:360px){#listaC div[style*="display:flex"][style*="margin-top:10px"] button{flex-basis:100%}}
+/* Listas administrativas: texto y acciones se reorganizan sin perder controles */
+#listaM .row>div,#listaIng .row>div,#listaC .row>div,#pPagos .row>div{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+#listaM .row,#listaIng .row,#listaC .row,#pPagos .row{min-width:0;gap:8px}
+#listaM .row .x,#listaIng .row .x,#listaC .row .x,#pPagos .row .x{flex:0 0 42px}
+#listaC .row[style*="display:block"]{display:block;min-width:0}
+#listaC .row[style*="display:block"] .two{gap:10px}
+#listaC .row[style*="display:block"]>div[style*="display:flex"]{flex-wrap:wrap}
+#listaC .row[style*="display:block"]>div[style*="display:flex"] button{flex:1 1 120px;min-width:0;white-space:normal}
+@media(max-width:390px){
+ #listaM .row,#listaIng .row,#listaC .row,#pPagos .row{flex-wrap:wrap}
+ #listaM .row>div,#listaIng .row>div,#listaC .row>div,#pPagos .row>div{flex-basis:calc(100% - 4px)}
+ #listaC .row[style*="display:block"] .two{flex-direction:column;align-items:stretch}
+}
+@media(max-width:360px){
+ #listaC .row[style*="display:block"]>div[style*="display:flex"] button{flex-basis:100%}
+}
+/* Clientes: dar espacio al nombre y evitar comprimir Pago y opciones */
+@media(max-width:390px){
+ .cli{flex-wrap:wrap;gap:7px}
+ .cli .i{flex:1 1 calc(100% - 20px);min-width:0}
+ .cli .pay{margin-left:15px;flex:1 1 110px}
+ .cli .ic{flex:0 0 42px}
+}
+/* Formularios administrativos: botones con foco visible y área táctil consistente */
+#pClientes button:focus-visible,#listaC button:focus-visible,#listaM button:focus-visible,#listaIng button:focus-visible,#pPagos button:focus-visible{outline:3px solid rgba(35,122,67,.35);outline-offset:2px}
 /* Filas dinámicas: el texto largo no debe empujar botones fuera de pantalla */
 .row>div{min-width:0;overflow-wrap:anywhere}
 /* Listas de gestión: permitir que las acciones se acomoden en celulares angostos */
