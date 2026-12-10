@@ -18,7 +18,7 @@ document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!=
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
 if(v==='plat')pintarPlat();
 if(v==='cuenta')pintarCuenta();
-if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='datos'){renderInfo();sync().then(renderInfo)}
+if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){renderInfo();sync().then(renderInfo)}
 }
 function openForm(){
 $('form').classList.remove('hide');
