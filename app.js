@@ -359,9 +359,19 @@ const pend=regs.filter(r=>!r.ok);
 if(pend.length){
 const {error}=await sb.from('cargas').upsert(pend.map(r=>({sync_id:r.sid,campo_id:perfil.campo_id,user_id:perfil.id,maquina:r.eq,sitio_id:r.sitio_id||null,litros:r.l,horometro:r.h||null,lote:r.lote||null,lat:r.lat??null,lng:r.lng??null,created_at:new Date(r.f).toISOString()})),{onConflict:'sync_id',ignoreDuplicates:true});
 if(!error){
-pend.forEach(r=>r.ok=1);
-if(persist())errSync='';
-else{pend.forEach(r=>r.ok=0);errSync=' · ⚠ no se pudo guardar el estado local; se reintentará la sincronización'}
+const confirmados=new Set();let errorVerificacion=null;
+for(let i=0;i<pend.length;i+=200){
+const bloque=pend.slice(i,i+200);
+const v=await sb.from('cargas').select('sync_id').eq('campo_id',perfil.campo_id).eq('user_id',perfil.id).in('sync_id',bloque.map(r=>r.sid));
+if(v.error){errorVerificacion=v.error;break}
+(v.data||[]).forEach(r=>confirmados.add(r.sync_id));
+}
+pend.forEach(r=>{if(confirmados.has(r.sid))r.ok=1});
+if(persist()){
+if(errorVerificacion)errSync=' · ⚠ no se pudo verificar toda la sincronización; se reintentará';
+else if(pend.some(r=>!confirmados.has(r.sid)))errSync=' · ⚠ algunas cargas no fueron confirmadas; siguen pendientes';
+else errSync='';
+}else{pend.forEach(r=>r.ok=0);errSync=' · ⚠ no se pudo guardar el estado local; se reintentará la sincronización'}
 }else errSync=/fetch|network/i.test(String(error.message))?'':' · ⚠ '+String(error.message).slice(0,40);
 }
 await bajarSitios();
