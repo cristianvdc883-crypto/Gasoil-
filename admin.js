@@ -91,7 +91,7 @@ return `<div class="row" style="display:block"><div style="display:flex;justify-
 }).join('')||'<div class="st">Sin datos.</div>';
 }
 function renderRes(){
-const ms=[...new Set([new Date().toISOString().slice(0,7),...panel().map(r=>r.f.slice(0,7))])].sort().reverse();
+const ms=[...new Set([nowLocal().slice(0,7),...panel().map(r=>r.f.slice(0,7))])].sort().reverse();
 $('mes').innerHTML=ms.map(m=>`<option ${m===mes?'selected':''}>${m}</option>`).join('');
 $('fBox').classList.toggle('hide',!sitios.length);
 $('fSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${esc(s.id)}" ${s.id===fSit?'selected':''}>${esc(s.nombre)}</option>`).join('');
