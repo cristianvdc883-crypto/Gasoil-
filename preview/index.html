@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e9e4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gasoil">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Gasoil Campo — Vista previa visual</title>
+
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--tx:#1b1f1a;--mu:#6b7569;--bd:#e1e4de;--g:#1e9e4a;--gd:#17803b;--red:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#121512;--card:#1b201a;--tx:#eef2ec;--mu:#9aa596;--bd:#2c342a;--red:#ef6a6a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 16px 96px;max-width:520px;margin:auto;-webkit-font-smoothing:antialiased}
+h1{font-size:19px;font-weight:600;margin:6px 0 16px;letter-spacing:-.2px}
+h1:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);margin-right:9px;vertical-align:1px}
+.big{width:100%;padding:20px 10px;font-size:20px;font-weight:600;color:#fff;background:var(--g);border:0;border-radius:14px;transition:transform .1s,background .15s}
+.big:active{transform:scale(.98);background:var(--gd)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:14px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mu);margin:12px 0 5px}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);outline:0}
+input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(30,158,74,.15)}
+.two{display:flex;gap:10px}.two>div{flex:1}
+img.prev{width:100%;border-radius:10px;max-height:200px;object-fit:cover}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:8px 14px;border-radius:20px;border:1px solid var(--g);background:none;color:var(--tx);font-size:15px}
+.st{font-size:13px;color:var(--mu);margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--bd);gap:10px}
+.row:first-child{border-top:0}
+.row img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.row b{font-size:16px;font-weight:600}.row small{color:var(--mu)}
+.x{background:none;border:0;color:var(--mu);font-size:20px}
+.sec{background:none;border:1px solid var(--bd);color:var(--tx);padding:12px;border-radius:10px;width:100%;margin-top:10px;font-size:15px;font-weight:500}
+.sec:active{background:var(--bg)}
+h3{margin:16px 0 4px;font-size:14px;font-weight:600;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:9px 2px 8px;background:none;border:0;color:var(--mu);font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--g);font-weight:600}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mu);margin:-6px 0 12px}.hdr button{background:none;border:1px solid var(--bd);color:var(--tx);padding:6px 12px;border-radius:8px;font-size:13px}.hide{display:none}
+.cli{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--bd)}
+.cli:first-child{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--mu)}
+.dot.ok{background:var(--g)}.dot.bad{background:var(--red)}
+.cli .i{flex:1;min-width:0}
+.cli .i b{display:block;font-size:15px;font-weight:600}
+.cli .i small{display:block;color:var(--mu);font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cli .i small.bad{color:var(--red)}
+.pay{height:34px;padding:0 12px;font-size:13px;font-weight:500;background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px}
+.ic{width:34px;height:34px;padding:0;background:none;border:0;color:var(--mu);font-size:20px;line-height:1;border-radius:8px}
+.ic:active{background:var(--bg)}
+.menu{border:1px solid var(--bd);border-radius:10px;margin:0 0 10px;overflow:hidden;background:var(--card)}
+.menu button{display:block;width:100%;padding:11px 14px;background:none;border:0;border-top:1px solid var(--bd);color:var(--tx);font-size:14px;text-align:left}
+.menu button:first-child{border-top:0}
+.menu button.del{color:var(--red)}
+
+/* Renovación visual inicial — solo presentación, sin tocar la lógica */
+:root{
+ --bg:#f2f5f1;--card:#ffffff;--tx:#17231b;--mu:#647267;--bd:#dce5dc;
+ --g:#237a43;--gd:#195d34;--red:#b83232;--accent:#e8f2e9;
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#101712;--card:#18231b;--tx:#edf4ee;--mu:#a7b7aa;--bd:#2b3a2e;--accent:#203729}
+}
+body{max-width:1080px;padding:24px 22px 112px;line-height:1.5}
+h1{font-size:25px;font-weight:750;letter-spacing:-.6px;margin:8px 0 22px}
+h1:before{width:11px;height:11px;margin-right:11px}
+.card{border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 3px 14px rgba(20,45,25,.045)}
+.big{border-radius:13px;background:linear-gradient(135deg,var(--g),var(--gd));box-shadow:0 5px 13px rgba(35,122,67,.16);letter-spacing:.2px}
+.big:active{filter:brightness(.94)}
+.sec{border-radius:12px;background:var(--card);transition:background .15s,border-color .15s}
+.sec:hover,.menu button:hover{background:var(--accent);border-color:var(--g)}
+input,select{border-radius:12px;min-height:46px}
+input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(35,122,67,.13)}
+label{font-weight:650;letter-spacing:.1px;margin-top:15px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.65px;font-weight:750;color:var(--mu);margin:20px 0 8px}
+.st{line-height:1.55}
+.row{padding:14px 2px}
+.row b,.cli .i b{font-weight:700}
+.chip{border-radius:999px;background:var(--accent);font-weight:650}
+nav{justify-content:center;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -5px 22px rgba(10,30,15,.06)}
+nav button{max-width:190px;padding:11px 8px 9px;font-size:12px;gap:5px}
+nav button svg{width:23px;height:23px}
+nav button.on{background:var(--accent);border-radius:12px;margin:5px 3px}
+.hdr{padding:10px 13px;background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:0 0 16px}
+.hdr button,.pay{border-radius:9px;font-weight:650}
+.menu{border-radius:13px}
+.menu button{padding:13px 15px}
+button{cursor:pointer; -webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid rgba(35,122,67,.35);outline-offset:2px}
+a{color:var(--g);font-weight:650}
+@media(min-width:760px){
+ body{padding-left:30px;padding-right:30px}
+ #v-cargar,#v-resumen,#v-plat,#v-cuenta,#v-datos{max-width:100%;margin:0 auto}
+ #v-cargar .card,#v-resumen>.card,#v-plat>.card,#v-cuenta>.card,#v-datos>.card{padding:24px}
+ nav{padding-left:max(20px,calc((100vw - 900px)/2));padding-right:max(20px,calc((100vw - 900px)/2))}
+}
+@media(max-width:520px){
+ body{padding:12px 12px 100px}
+ h1{font-size:22px;margin-bottom:17px}
+ .card{padding:16px;border-radius:16px;margin-top:14px}
+ nav button{font-size:10px}
+}
+
+
+/* Ajustes de distribución para pantallas amplias y accesibilidad */
+@media(min-width:760px){
+ #v-datos:not(.hide),#v-plat:not(.hide),#v-cuenta:not(.hide){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;align-items:start;
+ }
+ #v-datos>.card,#v-plat>.card,#v-cuenta>.card{margin-top:0;min-width:0}
+ #v-datos>.card:last-child{grid-column:1/-1}
+ #v-cuenta>#cBanner{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* Pulido responsive: evita desbordes y mejora el uso táctil en celulares */
+.two{align-items:end}
+.two>div{min-width:0}
+.two input,.two select{min-width:0}
+.card,.row,.cli{min-width:0}
+button{min-height:42px}
+nav button{min-height:54px}
+input[type=checkbox],input[type=radio]{accent-color:var(--g)}
+input::placeholder{color:var(--mu);opacity:.72}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:380px){
+ .two{flex-direction:column;align-items:stretch;gap:2px}
+ .two>div{width:100%}
+ .hdr{flex-wrap:wrap}
+ .hdr button{margin-left:auto}
+ nav button{padding-left:1px;padding-right:1px;font-size:9px}
+}
+@media(min-width:760px){
+ .row,.cli{gap:16px}
+ .row img{width:56px;height:56px}
+}
+
+
+/* Jerarquía visual del panel y los reportes generados dinámicamente */
+#resDuenoBox,#repLoteBox{border-top:1px solid var(--bd);margin-top:18px;padding-top:16px}
+#resDuenoBox h3,#repLoteBox h3{margin-top:20px}
+#resDuenoBox>div[style*="font-size:28px"],#repLoteBox>div[style*="font-size:28px"]{
+ color:var(--gd);font-size:clamp(27px,4vw,34px)!important;
+ letter-spacing:-.8px;line-height:1.15;margin:8px 0 4px;
+}
+#resDuenoBox .row,#repLoteBox .row{padding:13px 10px;border-radius:10px}
+#resDuenoBox .row:nth-child(even),#repLoteBox .row:nth-child(even){background:var(--bg)}
+#resDuenoBox .chip,#repLoteBox .chip{min-height:38px}
+#stockBox{padding-bottom:4px}
+#stockBox .row b:last-child{font-variant-numeric:tabular-nums}
+#listaC .row,#listaIng .row,#listaM .row,#listaEq .row{overflow-wrap:anywhere}
+@media(max-width:520px){
+ #resDuenoBox,#repLoteBox{margin-top:14px;padding-top:13px}
+ #resDuenoBox .row,#repLoteBox .row{padding:12px 7px}
+}
+
+
+/* Acceso y flujo de carga: jerarquía clara sin alterar campos ni comportamiento */
+#v-auth,#v-nueva{padding-top:clamp(18px,6vh,64px)}
+#v-auth>.card,#v-nueva>.card{max-width:560px;margin-left:auto;margin-right:auto;padding:clamp(20px,4vw,30px)}
+#v-auth h3,#v-nueva h3{color:var(--gd);text-transform:none;letter-spacing:0;font-size:16px}
+#v-auth input:not([type=checkbox]),#v-nueva input{background:var(--card)}
+#aAcepto{accent-color:var(--g)}
+#v-auth #aMsg,#v-nueva #nMsg{display:block;min-height:1.5em;margin-top:10px}
+#v-cargar>#btnFoto{min-height:64px;font-size:18px}
+#v-cargar>#sinFoto{max-width:420px;display:block;margin-left:auto;margin-right:auto}
+#v-cargar>#form{border-color:color-mix(in srgb,var(--g) 35%,var(--bd))}
+#v-cargar>#form .prev{display:block;background:var(--bg);min-height:44px}
+#v-cargar>#form #guardar{min-height:54px}
+#v-cargar> .card:not(#form){margin-top:20px}
+#v-cargar #lista:empty:after{content:"Todavía no hay cargas para mostrar.";display:block;color:var(--mu);font-size:14px;padding:12px 0}
+@media(min-width:760px){
+ #v-cargar{max-width:860px;margin:0 auto}
+ #v-cargar>#btnFoto{max-width:520px;display:block;margin:0 auto}
+ #v-cargar>#form{max-width:860px;margin:18px auto 0}
+ #v-cargar>#sinFoto{margin-top:10px}
+}
+@media(max-width:520px){
+ #v-auth,#v-nueva{padding-top:12px}
+ #v-auth>.card,#v-nueva>.card{padding:18px}
+}
+
+/* Panel principal: nueva presentación usando exclusivamente los datos y controles existentes */
+.dashboard-shell{padding:clamp(16px,2.5vw,28px)!important;background:transparent;border:0;box-shadow:none}
+.dashboard-heading{margin:2px 0 22px}
+.dashboard-kicker,.dashboard-panel-label{font-size:11px;font-weight:800;letter-spacing:1.15px;color:var(--g)}
+.dashboard-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}
+.dashboard-heading p{margin:0;color:var(--mu);font-size:14px}
+.dashboard-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:stretch}
+.dashboard-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.dashboard-panel{min-width:0;padding:20px;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 4px 16px rgba(20,45,25,.045)}
+.dashboard-panel h3{margin:8px 0 10px;text-transform:none;letter-spacing:-.15px;font-size:16px;color:var(--tx)}
+.dashboard-panel label{margin-top:13px}
+.dashboard-period{background:linear-gradient(145deg,var(--card),var(--accent))}
+.dashboard-period .dashboard-total{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.7px;line-height:1.2;color:var(--gd);margin-top:18px}
+.dashboard-note{font-size:12px;color:var(--mu);line-height:1.5;margin-top:5px}
+.dashboard-stock #stockBox h3{margin:0 0 10px;font-size:15px}
+.dashboard-stock #stockBox .row{padding:13px 2px}
+.dashboard-stock #stockBox .row b:last-child{font-size:clamp(18px,2vw,22px)!important;color:var(--gd);font-weight:800}
+.dashboard-breakdown .row{padding:12px 4px}
+.dashboard-history{margin-top:16px}
+.dashboard-history h3{margin-bottom:4px}
+.dashboard-history #listaC{margin-top:10px}
+#v-resumen #alertasBox,#v-resumen #resDuenoBox,#v-resumen #repLoteBox{padding:18px 20px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 4px 16px rgba(20,45,25,.04)}
+#v-resumen #alertasBox h3,#v-resumen #resDuenoBox h3,#v-resumen #repLoteBox h3{margin-top:0}
+#v-resumen #resDuenoBox,#v-resumen #repLoteBox{border-top:1px solid var(--bd)}
+#v-resumen .dashboard-shell>.dashboard-heading{padding:2px 2px 0}
+@media(max-width:680px){
+ .dashboard-shell{padding:4px!important}
+ .dashboard-overview,.dashboard-breakdown{grid-template-columns:minmax(0,1fr);gap:12px}
+ .dashboard-panel{padding:17px;border-radius:16px}
+ .dashboard-heading{margin:4px 2px 17px}
+ .dashboard-history{margin-top:12px}
+ #v-resumen #alertasBox,#v-resumen #resDuenoBox,#v-resumen #repLoteBox{padding:15px;margin-bottom:12px}
+}
+
+</style></head><body><div style="position:sticky;top:0;z-index:99999;background:#173f2a;color:#fff;padding:10px 14px;font:600 13px system-ui;text-align:center">VISTA PREVIA VISUAL · Datos y funciones desactivados · No conectado a producción</div>
+<h1>Gasoil Campo</h1>
+<div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
+<section id="v-auth" class="hide"><div class="card" style="margin-top:0">
+<label style="margin-top:0">Email</label><input id="aMail" type="email" autocomplete="username">
+<label>Contraseña (mínimo 6)</label><input id="aPass" type="password" autocomplete="current-password">
+<button class="big" id="aIng" style="margin-top:16px;padding:16px;font-size:18px">INGRESAR</button>
+<button class="sec" id="aOlvide">Olvidé mi contraseña</button>
+<h3>¿Primera vez? Creá tu cuenta</h3>
+<label style="margin-top:0">Código de invitación (maquinistas)</label><input id="aCode" placeholder="Ej: EUFEMIA" autocapitalize="characters">
+<label>Código de activación (solo patrones nuevos)</label><input id="aAct" placeholder="Ej: ACT-XXXXXXXX" autocapitalize="characters" autocomplete="off">
+<label>Nombre del campo (solo patrón nuevo)</label><input id="aCampo" placeholder="Ej: La Eufemia">
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--tx);margin:14px 0 0"><input id="aAcepto" type="checkbox" style="width:22px;height:22px;flex:none;margin:0;padding:0"><span>Acepto los <a href="terminos.html" target="_blank">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank">Política de privacidad</a></span></label>
+<button class="sec" id="aReg">Crear cuenta</button>
+<div class="st" id="aMsg"></div>
+</div></section>
+<section id="v-nueva" class="hide"><div class="card" style="margin-top:0">
+<h3 style="margin-top:0">Elegí tu nueva contraseña</h3>
+<label>Contraseña nueva (mínimo 6)</label><input id="nPass" type="password" autocomplete="new-password">
+<label>Repetila</label><input id="nPass2" type="password" autocomplete="new-password">
+<button class="big" id="nGuardar" style="margin-top:16px;padding:16px;font-size:18px">GUARDAR</button>
+<div class="st" id="nMsg"></div>
+</div></section>
+<section id="v-cargar" class="hide">
+<button class="big" id="btnFoto">📷 FOTO AL SURTIDOR</button>
+<input type="file" id="file" accept="image/*" capture="environment" class="hide">
+<button class="sec" id="sinFoto">Cargar sin foto</button>
+<div class="card hide" id="form">
+<img class="prev" id="prev" alt="">
+<div class="st" id="st"></div>
+<label>Litros</label>
+<input id="litros" type="number" inputmode="decimal" step="0.01" placeholder="0.00">
+<div class="chips" id="chips"></div>
+<div id="sitioBox" class="hide"><label>Campo</label><select id="sitioSel"></select></div>
+<label>Equipo</label>
+<select id="equipoSel" class="hide"></select>
+<input id="equipo" list="equipos" placeholder="Ej: Tractor JD 6110" autocomplete="off">
+<datalist id="equipos"></datalist>
+<div class="two">
+<div><label>Horómetro (opcional)</label><input id="horo" type="number" inputmode="decimal" step="0.1" placeholder="hs"><button class="chip" id="leerH" type="button" style="margin-top:6px">📷 Leer</button></div>
+<div><label>Lote / labor (opcional)</label><input id="lote" list="lotes" placeholder="Ej: Lote 3 siembra" autocomplete="off"><datalist id="lotes"></datalist></div>
+</div>
+<label>Fecha y hora</label>
+<input id="fecha" type="datetime-local">
+<button class="big" id="guardar" style="margin-top:16px;padding:16px;font-size:18px">✔ GUARDAR</button>
+<button class="sec" id="cancel">Cancelar</button>
+</div>
+<div class="card"><h3 style="margin-top:0">Mis cargas (historial)</h3><div id="lista"></div></div>
+</section>
+<section id="v-resumen" class="hide">
+<div class="card dashboard-shell">
+<div class="dashboard-heading">
+  <div class="dashboard-kicker">CONTROL DE COMBUSTIBLE</div>
+  <h2>Panel de control</h2>
+  <p>Un resumen claro del movimiento de gasoil de tu campo.</p>
+</div>
+<div class="dashboard-overview">
+  <div class="dashboard-panel dashboard-period">
+    <div class="dashboard-panel-label">ACTIVIDAD DEL PERÍODO</div>
+    <label for="mes">Período</label><select id="mes"></select>
+    <div id="fBox" class="hide"><label for="fSitio">Campo</label><select id="fSitio"></select></div>
+    <div id="resTot" class="dashboard-total st"></div>
+    <div class="dashboard-note">Cargas registradas en el período seleccionado.</div>
+  </div>
+  <div class="dashboard-panel dashboard-stock">
+    <div id="stockBox"></div>
+  </div>
+</div>
+<div class="dashboard-breakdown">
+  <div class="dashboard-panel">
+    <div class="dashboard-panel-label">RENDIMIENTO</div>
+    <h3>Por maquinista y equipo</h3><div id="porQ"></div>
+  </div>
+  <div class="dashboard-panel">
+    <div class="dashboard-panel-label">TRAZABILIDAD</div>
+    <h3>Por lote / labor</h3><div id="porLote"></div>
+  </div>
+</div>
+<div class="dashboard-panel dashboard-history">
+  <div class="dashboard-panel-label">MOVIMIENTOS</div>
+  <h3>Cargas del período</h3>
+  <div class="dashboard-note">Podés editar o borrar las cargas sincronizadas.</div>
+  <div id="listaC"></div>
+</div>
+</div>
+</section>
+<section id="v-plat" class="hide">
+<div class="card"><h3 style="margin-top:0">Precio y dólar</h3>
+<div class="two"><div><label style="margin-top:0">Precio mensual (USD)</label><input id="aPrecio" type="number" inputmode="decimal"></div><div><label style="margin-top:0">Dólar a usar</label><select id="aTipo"><option value="oficial">Oficial</option><option value="blue">Blue</option><option value="bolsa">MEP</option><option value="tarjeta">Tarjeta</option><option value="mayorista">Mayorista</option></select></div></div>
+<label>Cotización ($ por dólar)</label><div class="two"><input id="aCot" type="number" inputmode="decimal"><button class="sec" id="aTraer" style="margin-top:0;width:auto;padding:0 14px">Traer de hoy</button></div>
+<div id="aResumen" class="st" style="font-size:15px"></div>
+<button class="sec" id="aGuardar">Guardar precio y tipo de dólar</button></div>
+<div class="card"><h3 style="margin-top:0">Código de activación</h3><div class="st">Entregalo al cliente cuando pague: sirve para crear UNA cuenta de patrón.</div>
+<div class="two"><div><label>Usuarios</label><input id="pMax" type="number" value="3"></div><div><label>Días (vacío = sin vencimiento)</label><input id="pDias" type="number" value="30"></div></div>
+<button class="big" id="pCrear" style="margin-top:12px;padding:14px;font-size:17px">Generar código</button>
+<h3>Códigos sin usar</h3><div id="pCodigos"></div></div>
+<div class="card"><h3 style="margin-top:0">Por vencer (7 días) o vencidos</h3><div id="pVence"></div></div>
+<div class="card"><h3 style="margin-top:0">Clientes</h3><div id="pClientes"></div></div>
+<div class="card"><h3 style="margin-top:0">Pagos</h3><div id="pTotal" class="st"></div><div id="pPagos"></div></div>
+</section>
+<section id="v-cuenta" class="hide">
+<div id="cBanner" class="card hide" style="margin-top:0;border-color:#c62828"></div>
+<div class="card" id="cEstado"></div>
+<div class="card" id="cMonto"></div>
+<div class="card" id="cPagar"></div>
+<div class="card"><h3 style="margin-top:0">Mis pagos</h3><div id="cPagos"></div></div>
+<div class="card" id="cContacto"></div>
+</section>
+<section id="v-datos" class="hide">
+<div class="card"><h3 style="margin-top:0">Tu campo</h3><div id="campoInfo" class="st"></div><h3>Equipo de trabajo</h3><div id="listaM"></div></div>
+<div class="card"><h3 style="margin-top:0">Campos y cisternas</h3><div class="st">Cada campo tiene su cisterna: cargá los litros cuando la llenan y el stock baja solo con cada carga.</div><div class="two" style="margin-top:8px"><input id="nuevoSitio" placeholder="Ej: Campo Norte" autocomplete="off"><button class="sec" id="addSitio" style="margin-top:0;width:auto;padding:0 16px">Agregar</button></div><div id="listaSitios"></div><h3>Movimientos de cisterna</h3><div id="listaIng"></div></div>
+<div class="card"><h3 style="margin-top:0">Equipos del campo</h3><div class="st">Tus maquinistas eligen de esta lista, así no escriben el nombre distinto.</div><label>Para el campo</label><select id="eqSitio"></select>
+<div class="two" style="margin-top:8px"><input id="nuevoEq" placeholder="Ej: John Deere 6110" autocomplete="off"><button class="sec" id="addEq" style="margin-top:0;width:auto;padding:0 16px">Agregar</button></div><div id="listaEq"></div></div>
+<div class="card">
+<h3 style="margin-top:0">Exportar a Excel</h3>
+<div class="st">Descargá las cargas de todo el campo, con el total de litros al final.</div>
+<label>Período</label>
+<select id="xPer"><option value="mes">Este mes</option><option value="otro">Elegir otro mes…</option><option value="todo">Todo el historial</option></select>
+<input id="xMes" type="month" class="hide" style="margin-top:8px">
+<button class="sec" id="csv">⬇ Exportar a Excel</button>
+<div class="st" id="xSt"></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Backup</h3>
+<div class="st">Guardá el archivo y mandátelo por WhatsApp o a tu nube. Si cambiás de celular, lo importás acá.</div>
+<button class="sec" id="exp">⬇ Exportar backup (.json)</button>
+<button class="sec" id="imp2">⬆ Importar backup</button>
+<input type="file" id="imp" accept=".json,application/json" class="hide">
+</div>
+<div class="card">
+<h3 style="margin-top:0">Lectura de fotos (OCR) sin internet</h3>
+<div class="st">Hacelo UNA vez con señal. Descarga el motor y lo deja guardado en el celular.</div>
+<button class="sec" id="prep">Preparar OCR offline</button>
+<div class="st" id="ocrst"></div>
+</div>
+<div class="card"><div class="st" id="info"></div></div>
+</section>
+<nav class="hide">
+<button data-v="cargar" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h6"/></svg>Cargar</button>
+<button data-v="resumen"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Panel</button>
+<button data-v="plat" id="nPlat" class="hide"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18 3 7l5 4 4-6 4 6 5-4-1 11"/></svg>Plataforma</button>
+<button data-v="cuenta" id="nCuenta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Cuenta</button>
+<button data-v="datos"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Datos</button>
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
