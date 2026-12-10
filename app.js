@@ -11,7 +11,7 @@ function persist(){try{localStorage.setItem(K,JSON.stringify(regs));return true}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const st=t=>$('st').textContent=t;
 function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
-const fmtF=f=>new Date(f).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'});
+const fmtF=f=>{const d=new Date(f);return Number.isFinite(d.getTime())?d.toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'Fecha no disponible'};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.querySelectorAll('[data-dpane]').forEach(b=>b.onclick=()=>mostrarDatosPane(b.dataset.dpane));
 document.querySelectorAll('[data-ppane]').forEach(b=>b.onclick=()=>mostrarPlatPane(b.dataset.ppane));
@@ -128,7 +128,7 @@ function historial(){
 const lo=new Map(regs.map(r=>[r.sid,r])),m=new Map(),ok=localStorage.getItem('miasOk');
 if(ok)mias.forEach(r=>m.set(r.sid,{...r,img:(lo.get(r.sid)||{}).img}));
 regs.forEach(r=>{if(!m.has(r.sid)&&(!r.ok||!ok))m.set(r.sid,r)});
-return [...m.values()].sort((a,b)=>b.f.localeCompare(a.f)).slice(0,30);
+return [...m.values()].sort((a,b)=>String(b.f||'').localeCompare(String(a.f||''))).slice(0,30);
 }
 async function bajarMias(){
 const {data,error}=await sb.from('cargas').select('sync_id,maquina,litros,horometro,lote,created_at').eq('user_id',perfil.id).order('created_at',{ascending:false}).limit(100);
