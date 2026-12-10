@@ -274,6 +274,57 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #v-cuenta .account-card{padding:clamp(17px,2.5vw,24px);border-radius:17px;margin-top:14px;border:1px solid var(--bd);box-shadow:0 3px 14px rgba(20,45,25,.035)}#v-cuenta .account-card h3{font-size:17px;letter-spacing:-.2px;text-transform:none;color:var(--tx);margin:0 0 10px}.account-section-kicker{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--g);margin-bottom:5px}.account-section-title{margin-bottom:12px!important}
 #v-cuenta #cEstado{border-left:4px solid var(--g)}#v-cuenta #cEstado .st,#v-cuenta #cMonto .st,#v-cuenta #cPagar .st,#v-cuenta #cContacto .st{line-height:1.6}#v-cuenta #cMonto>div:nth-child(2){letter-spacing:-.7px;color:var(--gd)}#v-cuenta #cPagar .row{align-items:center;padding:13px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin:12px 0}#v-cuenta #cPagar .big{width:100%;min-height:54px}#v-cuenta #cPagos .row{padding:12px 0;border-top:1px solid var(--bd)}#v-cuenta #cPagos .row:first-child{border-top:0}#v-cuenta #cContacto a{color:var(--gd);font-weight:650}#v-cuenta .account-alert{padding:16px;border-radius:14px;background:var(--card)}
 @media(max-width:520px){#v-cuenta .account-card{padding:16px!important}}
+
+
+/* Informes y estadísticas: lectura rápida de resultados y trazabilidad */
+#v-resumen #resDuenoBox,#v-resumen #repLoteBox{
+ display:block;min-width:0;padding:clamp(18px,2.5vw,26px);margin:16px 0 0;
+ background:var(--card);border:1px solid var(--bd);border-radius:18px;
+ box-shadow:0 4px 18px rgba(20,45,25,.045);border-top:1px solid var(--bd);
+}
+#v-resumen #resDuenoBox>h3,#v-resumen #repLoteBox>h3{
+ display:flex;align-items:center;gap:9px;margin:0 0 15px;
+ color:var(--tx);font-size:19px;font-weight:800;letter-spacing:-.35px;
+ text-transform:none;
+}
+#v-resumen #resDuenoBox>h3:before{content:"↗";display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--gd);font-size:19px}
+#v-resumen #repLoteBox>h3:before{content:"▤";display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--gd);font-size:18px}
+#v-resumen #resDuenoBox>div[style*="font-size:28px"],#v-resumen #repLoteBox>div[style*="font-size:28px"]{
+ display:block;padding:15px 17px;margin:12px 0 5px;border-radius:14px;
+ background:linear-gradient(135deg,var(--accent),var(--bg));
+ color:var(--gd);font-size:clamp(28px,4vw,36px)!important;font-weight:850!important;
+ letter-spacing:-1px;line-height:1.15;
+}
+#v-resumen #resDuenoBox>.st,#v-resumen #repLoteBox>.st{line-height:1.6;font-size:13px!important}
+#v-resumen #resDuenoBox h3:not(:first-child),#v-resumen #repLoteBox h3:not(:first-child){
+ margin:21px 0 8px;padding-top:15px;border-top:1px solid var(--bd);
+ color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.8px;
+}
+#v-resumen #resDuenoBox .chips,#v-resumen #repLoteBox .chips{gap:8px}
+#v-resumen #resDuenoBox .chip,#v-resumen #repLoteBox .chip{
+ min-height:40px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:750;
+}
+#v-resumen #resDuenoBox .row,#v-resumen #repLoteBox .row{
+ align-items:center;gap:12px;padding:13px 10px;border-top:1px solid var(--bd);
+ border-radius:10px;
+}
+#v-resumen #resDuenoBox .row:nth-child(even),#v-resumen #repLoteBox .row:nth-child(even){background:var(--bg)}
+#v-resumen #resDuenoBox .row>div:first-child,#v-resumen #repLoteBox .row>div:first-child{min-width:0;overflow-wrap:anywhere}
+#v-resumen #resDuenoBox .row b,#v-resumen #repLoteBox .row b{font-size:14px}
+#v-resumen #resDuenoBox .row small,#v-resumen #repLoteBox .row small{display:inline-block;margin-top:3px;color:var(--mu);font-size:12px;line-height:1.45}
+#v-resumen #repLoteBox label{margin:14px 0 6px;color:var(--mu);font-size:12px;font-weight:750}
+#v-resumen #repLoteBox select,#v-resumen #repLoteBox input{background:var(--bg);min-height:46px}
+#v-resumen #repLoteBox input{font-variant-numeric:tabular-nums}
+#v-resumen #repLoteBox>div[style*="pérdida"],#v-resumen #repLoteBox>div[style*="Cobro"]{
+ padding:13px 14px;margin-top:12px;border:1px solid var(--bd);border-radius:12px;
+ background:var(--bg);line-height:1.6;
+}
+@media(max-width:680px){
+ #v-resumen #resDuenoBox,#v-resumen #repLoteBox{padding:16px;margin-top:12px;border-radius:16px}
+ #v-resumen #resDuenoBox>div[style*="font-size:28px"],#v-resumen #repLoteBox>div[style*="font-size:28px"]{padding:14px;font-size:29px!important}
+ #v-resumen #resDuenoBox .row,#v-resumen #repLoteBox .row{padding:12px 7px}
+}
+
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
