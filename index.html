@@ -415,6 +415,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #loadRegisterPane,#loadHistoryPane{min-width:0}
 /* Mantener ocultas las subpantallas aunque su layout use CSS Grid */
 .data-management-grid.hide,.platform-pane-grid.hide{display:none!important}
+
+/* Listas de gestión: permitir que las acciones se acomoden en celulares angostos */
+#listaSitios .row>div[style*="display:flex"]{min-width:0;flex-wrap:wrap;align-items:center;gap:8px}
+#listaSitios .row>div[style*="display:flex"]>b{min-width:0;overflow-wrap:anywhere}
+#listaSitios .row .chip{max-width:100%;white-space:normal;line-height:1.25}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est" role="status" aria-live="polite" aria-atomic="true"></span><button id="salir">Salir</button></div>
