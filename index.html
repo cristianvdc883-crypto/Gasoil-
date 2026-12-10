@@ -401,6 +401,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .platform-client-list,.platform-payments{grid-column:1/-1}
 @media(min-width:760px){#v-plat:not(.hide){display:block!important}}
 @media(max-width:620px){.platform-pane-grid{grid-template-columns:1fr;gap:12px}.platform-client-list,.platform-payments{grid-column:auto}.platform-subnav button{padding:10px 7px;font-size:12px}}
+
+/* Mi cuenta: separar suscripción activa de historial y soporte */
+.account-subnav{display:flex;gap:8px;padding:5px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.account-subnav button{flex:1;min-width:0;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--mu);font-size:13px;font-weight:750}
+.account-subnav button.on{background:var(--accent);color:var(--gd)}
+#accountSubscription>.account-card,#accountHistory>.account-card{margin-top:12px}
+@media(max-width:520px){.account-subnav button{padding:10px 7px;font-size:12px}}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
@@ -534,13 +541,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </div>
 </section>
 <section id="v-cuenta" class="hide">
-<div class="account-heading"><div class="dashboard-kicker">MI SUSCRIPCIÓN</div><h2>Mi cuenta</h2><p>Consultá el estado de tu servicio, el importe y tus pagos.</p></div>
-<div id="cBanner" class="card hide account-alert" style="margin-top:0;border-color:#c62828"></div>
-<div class="card account-card account-status" id="cEstado"></div>
-<div class="card account-card" id="cMonto"></div>
-<div class="card account-card account-payment" id="cPagar"></div>
-<div class="card account-card"><div class="account-section-kicker">HISTORIAL</div><h3 class="account-section-title">Mis pagos</h3><div id="cPagos"></div></div>
-<div class="card account-card" id="cContacto"></div>
+ <div class="account-heading"><div class="dashboard-kicker">MI SUSCRIPCIÓN</div><h2>Mi cuenta</h2><p>Consultá el estado de tu servicio, el importe y tus pagos.</p></div>
+ <div id="cBanner" class="card hide account-alert" style="margin-top:0;border-color:#c62828"></div>
+ <div class="account-subnav" role="group" aria-label="Secciones de mi cuenta">
+  <button type="button" class="on" data-apane="suscripcion">Mi suscripción</button>
+  <button type="button" data-apane="historial">Pagos y ayuda</button>
+ </div>
+ <div id="accountSubscription">
+  <div class="card account-card account-status" id="cEstado"></div>
+  <div class="card account-card" id="cMonto"></div>
+  <div class="card account-card account-payment" id="cPagar"></div>
+ </div>
+ <div id="accountHistory" class="hide">
+  <div class="card account-card"><div class="account-section-kicker">HISTORIAL</div><h3 class="account-section-title">Mis pagos</h3><div id="cPagos"></div></div>
+  <div class="card account-card" id="cContacto"></div>
+ </div>
 </section>
 <section id="v-datos" class="hide">
  <div class="data-heading"><div class="dashboard-kicker">CONFIGURACIÓN Y CONTROL</div><h2>Datos del campo</h2><p>Administrá la operación diaria y las herramientas de gestión.</p></div>
