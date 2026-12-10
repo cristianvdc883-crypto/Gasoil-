@@ -40,7 +40,7 @@ function pintar(){
     +`<div style="font-size:28px;font-weight:700">${litrosTxt(tot)}</div>`
     +`<div class="st" style="font-size:15px">${p?money(tot*p)+' · ':''}${cargasTxt(ls.length)}</div>`
     +`<h3>Por maquinista</h3>${filas(ls,'quien')}<h3>Por máquina</h3>${filas(ls,'eq')}`
-    +`<div class="st" style="display:flex;gap:8px;align-items:center;margin-top:12px">Precio del litro $ <input id="precioIn" type="number" inputmode="decimal" value="${p||''}" placeholder="0" style="width:110px;padding:6px"></div>`
+    +`<div class="st" style="display:flex;gap:8px;align-items:center;margin-top:12px"><label for="precioIn" style="margin:0">Precio del litro ($)</label><input id="precioIn" type="number" inputmode="decimal" value="${p||''}" placeholder="0" style="width:110px;padding:6px"></div>`
     +`<div class="st" style="margin-bottom:14px">${p?'Los pesos se calculan con este precio para todas las cargas.':'Poné el precio del litro para ver el gasto en pesos.'}</div>`;
   $('precioIn').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0)localStorage.setItem(KP,String(v));pintar()};
 }
