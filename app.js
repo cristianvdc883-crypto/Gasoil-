@@ -207,8 +207,9 @@ if(!(Number.isFinite(l)&&l>0)||!eq||!/^\d{4}-\d{2}-\d{2}/.test(fecha)||!Number.i
 const id=r.id==null?'':String(r.id);
 if(id&&ids.has(id))continue;
 let sid=typeof r.sid==='string'&&r.sid.trim()?r.sid.trim():crypto.randomUUID();
-if(sids.has(sid))sid=crypto.randomUUID();
-const h=Number(r.h),lat=Number(r.lat),lng=Number(r.lng);
+// sync_id identifica una carga única: nunca generar otro ID para una carga ya conocida.
+if(sids.has(sid))continue;
+const h=Number(r.h),lat=r.lat==null||r.lat===''?NaN:Number(r.lat),lng=r.lng==null||r.lng===''?NaN:Number(r.lng);
 nuevas.push({id:r.id??Date.now()+nuevas.length,sid,ok:0,sitio_id:typeof r.sitio_id==='string'?r.sitio_id:null,eq,l,h:Number.isFinite(h)&&h>0?h:0,lote:typeof r.lote==='string'?r.lote:'',f:fecha.slice(0,16),img:typeof r.img==='string'&&r.img.startsWith('data:image/')?r.img:'',...(Number.isFinite(lat)?{lat}:{}),...(Number.isFinite(lng)?{lng}:{})});
 ids.add(id);sids.add(sid);
 }
