@@ -57,7 +57,7 @@ const act=d=>{$('gM').value=montoDe(d);$('gH').textContent=hint(d)};
 const d0=parseInt($('gN').value)||30;$('gV').value=sumDias(base,d0);act(d0);
 $('gN').oninput=()=>{const d=parseInt($('gN').value)||0;if(d>0)$('gV').value=sumDias(base,d);act(d)};
 $('gV').oninput=()=>{const d=difDias(base,$('gV').value);if(d>0){$('gN').value=d;act(d)}}}
-$('pPagos').innerHTML=PG.slice(0,50).map(x=>`<div class="row"><div style="flex:1"><b>${peso(+x.monto)}</b> · ${esc(x.campo)}<br><small>${esc(x.medio)} · +${x.dias} días${x.usd?' · USD '+(+x.usd).toFixed(2)+' a $ '+(+x.cotizacion).toLocaleString('es-AR'):''} · ${dd(x.creado)}${x.nota?' · '+esc(x.nota):''}</small></div><button class="x" data-x="${x.id}">🗑</button></div>`).join('')||'<div class="st">Todavía no hay pagos.</div>';
+$('pPagos').innerHTML=PG.slice(0,50).map(x=>`<div class="row"><div style="flex:1"><b>${peso(+x.monto)}</b> · ${esc(x.campo)}<br><small>${esc(x.medio)} · +${x.dias} días${x.usd?' · USD '+(+x.usd).toFixed(2)+' a $ '+(+x.cotizacion).toLocaleString('es-AR'):''} · ${dd(x.creado)}${x.nota?' · '+esc(x.nota):''}</small></div><button class="x" data-x="${x.id}" aria-label="Anular pago de ${esc(x.campo)} por ${peso(+x.monto)}">🗑</button></div>`).join('')||'<div class="st">Todavía no hay pagos.</div>';
 }
 $('pCrear').onclick=async()=>{
 if(sinRed())return;
