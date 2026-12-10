@@ -130,7 +130,7 @@ const {data,error}=await sb.from('ingresos').select('id,sitio_id,litros,created_
 if(error)return falla('movimientos',error);ingr=data;pintarIng();
 }
 function pintarIng(){
-$('listaIng').innerHTML=ingr.map(x=>`<div class="row"><div><b>${x.litros>0?'+':''}${Math.round(x.litros)} L</b> · ${esc(nSit(x.sitio_id))}<br><small>${fmtF(x.created_at)}</small></div><button class="x" data-m="${x.id}" aria-label="Eliminar movimiento de cisterna">🗑</button></div>`).join('')||'<div class="st">Sin movimientos.</div>';
+$('listaIng').innerHTML=ingr.map(x=>`<div class="row"><div><b>${x.litros>0?'+':''}${Math.round(x.litros)} L</b> · ${esc(nSit(x.sitio_id))}<br><small>${fmtF(x.created_at)}</small></div><button class="x" data-m="${x.id}" aria-label="Eliminar movimiento de cisterna: ${Math.round(x.litros)} litros, ${fmtF(x.created_at)} en ${esc(nSit(x.sitio_id))}">🗑</button></div>`).join('')||'<div class="st">Sin movimientos.</div>';
 }
 $('listaIng').onclick=async e=>{
 const id=e.target.dataset.m;if(!id||sinRed()||!confirm('¿Borrar este movimiento? El stock se recalcula.'))return;
