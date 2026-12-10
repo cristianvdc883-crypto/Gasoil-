@@ -128,7 +128,7 @@ function render(){
 const opt=a=>[...new Set(a.filter(Boolean))].map(e=>`<option value="${esc(e)}">`).join('');
 $('equipos').innerHTML=opt(regs.map(r=>r.eq));$('lotes').innerHTML=opt(regs.map(r=>r.lote));
 const rec=historial();
-$('lista').innerHTML=rec.length?rec.map(r=>`<div class="row">${r.img?`<img src="${esc(r.img)}" alt="Foto de la carga">`:''}<div style="flex:1"><b>${r.l} L</b> · ${esc(r.eq)}<br><small>${fmtF(r.f)}${r.h?' · '+r.h+' hs':''}${r.lote?' · '+esc(r.lote):''}${r.ok?' · ✔ guardada':' · ⏳ sin subir'}</small></div>${r.ok?'':`<button class="x" data-d="${r.id}" aria-label="Eliminar carga pendiente de sincronización">🗑</button>`}</div>`).join(''):'<div class="st">Todavía no hay cargas.</div>';
+$('lista').innerHTML=rec.length?rec.map(r=>`<div class="row">${r.img?`<img src="${esc(r.img)}" alt="Foto de la carga">`:''}<div style="flex:1"><b>${esc(r.l)} L</b> · ${esc(r.eq)}<br><small>${fmtF(r.f)}${r.h?' · '+esc(r.h)+' hs':''}${r.lote?' · '+esc(r.lote):''}${r.ok?' · ✔ guardada':' · ⏳ sin subir'}</small></div>${r.ok?'':`<button class="x" data-d="${esc(r.id)}" aria-label="Eliminar carga pendiente de sincronización">🗑</button>`}</div>`).join(''):'<div class="st">Todavía no hay cargas.</div>';
 }
 $('lista').onclick=e=>{const id=e.target.dataset.d;if(id&&confirm('¿Borrar esta carga?')){regs=regs.filter(r=>r.id!=id);persist();render()}};
 function lph(list){
@@ -202,7 +202,7 @@ await ocrTexto(c);localStorage.setItem('ocr_ok','1');$('ocrst').textContent='Lis
 }catch(e){$('ocrst').textContent='No se pudo descargar. Probá de nuevo con mejor señal.'}
 };
 function renderInfo(){
-if(perfil&&perfil.rol==='ADMIN')$('campoInfo').innerHTML=`Campo: <b>${esc(perfil.campo||'')}</b><br>Código para tus maquinistas: <b style="font-size:22px">${esc(perfil.code||'')}</b><br>Usuarios activos: ${remoto.miembros.filter(x=>x&&!x.baja).length}/${perfil.max||3}${pintarMiembros()||''}`;
+if(perfil&&perfil.rol==='ADMIN')$('campoInfo').innerHTML=`Campo: <b>${esc(perfil.campo||'')}</b><br>Código para tus maquinistas: <b style="font-size:22px">${esc(perfil.code||'')}</b><br>Usuarios activos: ${remoto.miembros.filter(x=>x&&!x.baja).length}/${esc(perfil.max||3)}${pintarMiembros()||''}`;
 $('ocrst').textContent=localStorage.getItem('ocr_ok')?'Listo ✔ El OCR ya debería andar sin internet.':'';
 $('info').textContent=`${regs.length} cargas guardadas en este celular. Si borrás los datos del navegador, se pierden: hacé backup seguido.`;
 }
