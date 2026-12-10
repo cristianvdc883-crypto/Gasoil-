@@ -39,7 +39,7 @@ function mostrarDatosPane(p){
 }
 function show(v){
 document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+document.querySelectorAll('nav button').forEach(b=>{const active=b.dataset.v===v;b.classList.toggle('on',active);b.setAttribute('aria-current',active?'page':'false')});
 if(v==='cargar')mostrarLoadPane('registro');
 if(v==='plat'){mostrarPlatPane('configuracion');pintarPlat()}
 if(v==='cuenta'){mostrarCuentaPane('suscripcion');pintarCuenta()}
