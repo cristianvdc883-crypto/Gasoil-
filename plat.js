@@ -12,6 +12,7 @@ return `<div style="margin-top:8px"><label for="fV" style="margin-top:0">Vence e
 const montoDe=d=>COT?Math.round(AJ.precio*COT.v*d/30/100)*100:0;
 const hint=d=>COT?`USD ${(AJ.precio*d/30).toFixed(2)} × $ ${COT.v.toLocaleString('es-AR')}`:'Sin cotización: escribí el monto a mano.';
 async function traerCot(){
+if(!['oficial','blue','bolsa','tarjeta','mayorista'].includes(AJ.tipo))AJ.tipo='oficial';
 try{const r=await fetch('https://dolarapi.com/v1/dolares/'+AJ.tipo),j=await r.json();
 if(!(j.venta>0))return false;
 COT={v:j.venta,f:new Date().toISOString()};localStorage.setItem('cot',JSON.stringify(COT));return true}catch(e){return false}
@@ -26,7 +27,7 @@ const er=a.error||b.error||p.error||j.error;
 if(er)return alert('No se pudo cargar: '+er.message);
 if(!Array.isArray(a.data)||!Array.isArray(b.data)||!Array.isArray(p.data)||!Array.isArray(j.data))return alert('El servidor devolvió datos incompletos. Volvé a intentar en unos minutos.');
 CL=a.data;CD=b.data;PG=p.data;
-j.data.forEach(x=>{if(x&&x.clave==='precio_usd'){const v=parseFloat(x.valor);if(v>0)AJ.precio=v}if(x&&x.clave==='tipo_dolar'&&typeof x.valor==='string')AJ.tipo=x.valor});
+j.data.forEach(x=>{if(x&&x.clave==='precio_usd'){const v=parseFloat(x.valor);if(v>0)AJ.precio=v}if(x&&x.clave==='tipo_dolar'&&['oficial','blue','bolsa','tarjeta','mayorista'].includes(x.valor))AJ.tipo=x.valor});
 $('aPrecio').value=AJ.precio;$('aTipo').value=AJ.tipo;
 await traerCot();$('aCot').value=COT?COT.v:'';
 renderPlat();
