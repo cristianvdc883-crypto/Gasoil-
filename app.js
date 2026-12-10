@@ -155,7 +155,7 @@ return Object.entries(m).sort((a,b)=>sum(b[1])-sum(a[1])).map(([n,l])=>`<div cla
 }
 const sum=l=>l.reduce((a,r)=>a+r.l,0);
 $('mes').onchange=e=>{mes=e.target.value;renderRes()};
-function bajar(texto,tipo,nombre){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;a.click()}
+function bajar(texto,tipo,nombre){const url=URL.createObjectURL(new Blob([texto],{type:tipo})),a=document.createElement('a');a.href=url;a.download=nombre;a.style.display='none';document.body.appendChild(a);try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}}
 $('exp').onclick=()=>bajar(JSON.stringify(regs),'application/json','gasoil-backup-'+nowLocal().slice(0,10)+'.json');
 $('imp2').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{
