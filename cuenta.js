@@ -1,7 +1,7 @@
 // Datos de cobro que ven los clientes. Si ponés tu WhatsApp en "wa" (con código de país, sin + ni espacios, ej: 5493534123456), el botón "Ya pagué" abre WhatsApp. Si queda vacío, abre el mail.
 const PAGO={alias:'cristian-30.1',titular:'Cristian Nicolás Pereyra',wa:'5493584602689',mail:'apps19445@gmail.com'};
 let CU=null,COTC=null,errC='';
-try{const c=JSON.parse(localStorage.getItem('cuenta')||'null');CU=c&&typeof c==='object'&&!Array.isArray(c)?c:null;if(CU&&!Array.isArray(CU.pagos))CU.pagos=[]}catch(e){CU=null}
+try{const c=JSON.parse(localStorage.getItem('cuenta')||'null');CU=c&&typeof c==='object'&&!Array.isArray(c)?c:null;if(CU)CU.pagos=Array.isArray(CU.pagos)?CU.pagos.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[]}catch(e){CU=null}
 try{const q=JSON.parse(localStorage.getItem('cotc')||'null');COTC=q&&typeof q==='object'&&!Array.isArray(q)&&Number.isFinite(+q.v)&&+q.v>0?q:null}catch(e){COTC=null}
 const pesoC=n=>'$ '+Math.round(n).toLocaleString('es-AR');
 const ddC=s=>new Date(s).toLocaleDateString('es-AR');
@@ -18,6 +18,7 @@ if(d<=7)return{t:'POR VENCER',col:'#e08a00',m:'Vence el '+f+(d===0?' (hoy).':' (
 return{t:'ACTIVA',col:'#1e9e4a',m:'Vence el '+f+' (en '+d+' días).'};
 }
 async function traerCotC(t){
+if(!['oficial','blue','bolsa','tarjeta','mayorista'].includes(t))t='oficial';
 try{const r=await fetch('https://dolarapi.com/v1/dolares/'+t),j=await r.json();
 if(!(j.venta>0))return;
 COTC={v:j.venta,f:new Date().toISOString(),t:t};localStorage.setItem('cotc',JSON.stringify(COTC))}catch(e){}
@@ -30,7 +31,7 @@ $('cEstado').innerHTML=CU?`<div style="display:flex;justify-content:space-betwee
 $('cMonto').innerHTML=CU?`<h3 style="margin-top:0">Monto del mes</h3><div style="font-size:26px;font-weight:700">${COTC?pesoC(m):'USD '+(+CU.precio_usd)}</div><div class="st">USD ${+CU.precio_usd} por mes${COTC?' × $ '+COTC.v.toLocaleString('es-AR')+' (dólar '+esc(CU.tipo_dolar||'oficial')+', '+ddC(COTC.f)+')':' · sin cotización: consultá el monto en pesos'}</div>`:'';
 $('cPagar').innerHTML=`<h3 style="margin-top:0">Cómo pagar</h3><div class="st">Transferí desde cualquier banco o billetera a este alias:</div><div class="row"><div><b style="font-size:20px">${esc(PAGO.alias)}</b><br><small>Titular: ${esc(PAGO.titular)}</small></div><button class="chip" data-c="copiar">Copiar</button></div><button class="big" data-c="pague" style="margin-top:12px;padding:16px;font-size:18px">✔ Ya pagué</button><div class="st">Se abre un mensaje para que mandes el comprobante.</div>`;
 const pg=(CU&&CU.pagos||[]).slice(0,8);
-$('cPagos').innerHTML=pg.map(x=>`<div class="row"><div style="flex:1"><b>${pesoC(+x.monto)}</b><br><small>${esc(x.medio||'')} · +${x.dias} días · ${ddC(x.creado)}</small></div></div>`).join('')||'<div class="st">Todavía no hay pagos registrados.</div>';
+$('cPagos').innerHTML=pg.map(x=>`<div class="row"><div style="flex:1"><b>${pesoC(+x.monto)}</b><br><small>${esc(x.medio||'')} · +${esc(x.dias)} días · ${ddC(x.creado)}</small></div></div>`).join('')||'<div class="st">Todavía no hay pagos registrados.</div>';
 $('cContacto').innerHTML=`<h3 style="margin-top:0">Contacto</h3><div class="st" style="font-size:15px">Consultas, pagos o bajas:<br><a href="mailto:${esc(PAGO.mail)}">${esc(PAGO.mail)}</a>${PAGO.wa?'<br><a href="https://wa.me/'+esc(PAGO.wa)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':''}</div><div class="st"><a href="terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> · <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a></div>`;
 }
 async function pintarCuenta(){
