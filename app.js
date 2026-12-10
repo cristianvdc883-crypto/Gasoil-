@@ -102,11 +102,14 @@ $('chips').onclick=e=>{if(e.target.dataset.v)$(chipT).value=e.target.dataset.v};
 $('leerH').onclick=()=>{destino='horo';$('file').click()};
 $('cancel').onclick=()=>$('form').classList.add('hide');
 $('guardar').onclick=()=>{
-const l=parseFloat($('litros').value),eq=eqLista.length?$('equipoSel').value:$('equipo').value.trim();
-if(!(l>0)) return alert('Falta cargar los litros.');
-if(!eq) return alert('Falta el equipo.');
+const l=Number($('litros').value),eq=eqLista.length?$('equipoSel').value:$('equipo').value.trim();
+const hv=$('horo').value.trim(),h=hv===''?0:Number(hv),f=$('fecha').value||nowLocal();
+if(!Number.isFinite(l)||l<=0)return alert('Ingresá una cantidad de litros válida y mayor que cero.');
+if(!eq)return alert('Falta el equipo.');
 if(sitios.length&&!$('sitioSel').value)return alert('Elegí el campo.');
-regs.push({id:Date.now(),sid:crypto.randomUUID(),ok:0,sitio_id:$('sitioSel').value||null,eq,l,h:parseFloat($('horo').value)||0,lote:$('lote').value.trim(),f:$('fecha').value||nowLocal(),img:thumb,lat:pos&&pos.lat,lng:pos&&pos.lng});
+if(hv!==''&&(!Number.isFinite(h)||h<0))return alert('El horómetro debe ser un número válido igual o mayor que cero.');
+if(!Number.isFinite(new Date(f).getTime()))return alert('Revisá la fecha y hora de la carga.');
+regs.push({id:Date.now(),sid:crypto.randomUUID(),ok:0,sitio_id:$('sitioSel').value||null,eq,l,h,lote:$('lote').value.trim(),f,img:thumb,lat:pos&&pos.lat,lng:pos&&pos.lng});
 if(!persist()){regs.pop();return}
 $('form').classList.add('hide');render();sync();
 };
