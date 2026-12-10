@@ -14,6 +14,12 @@ function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezone
 const fmtF=f=>new Date(f).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.querySelectorAll('[data-dpane]').forEach(b=>b.onclick=()=>mostrarDatosPane(b.dataset.dpane));
+document.querySelectorAll('[data-ppane]').forEach(b=>b.onclick=()=>mostrarPlatPane(b.dataset.ppane));
+function mostrarPlatPane(p){
+ $('platformConfig').classList.toggle('hide',p!=='configuracion');
+ $('platformClients').classList.toggle('hide',p!=='clientes');
+ document.querySelectorAll('[data-ppane]').forEach(b=>b.classList.toggle('on',b.dataset.ppane===p));
+}
 function mostrarDatosPane(p){
  $('datosGestion').classList.toggle('hide',p!=='gestion');
  $('datosHerramientas').classList.toggle('hide',p!=='herramientas');
@@ -22,7 +28,7 @@ function mostrarDatosPane(p){
 function show(v){
 document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-if(v==='plat')pintarPlat();
+if(v==='plat'){mostrarPlatPane('configuracion');pintarPlat()}
 if(v==='cuenta')pintarCuenta();
 if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){mostrarDatosPane('gestion');renderInfo();sync().then(renderInfo)}
 }
