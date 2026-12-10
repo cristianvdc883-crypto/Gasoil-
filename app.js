@@ -30,6 +30,7 @@ function mostrarCuentaPane(p){
 function mostrarPlatPane(p){
  $('platformConfig').classList.toggle('hide',p!=='configuracion');
  $('platformClients').classList.toggle('hide',p!=='clientes');
+ $('platformPaymentsPane').classList.toggle('hide',p!=='cobros');
  document.querySelectorAll('[data-ppane]').forEach(b=>{const active=b.dataset.ppane===p;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))});
 }
 function mostrarDatosPane(p){
