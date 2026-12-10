@@ -12,7 +12,7 @@ const litros=v=>v==null?'—':Math.round(v).toLocaleString('es-AR')+' L';
 function pintarEq(){
 const ss=$('sitioSel'),cur=ss.value||localStorage.getItem('sitio')||'';
 $('sitioBox').classList.toggle('hide',!sitios.length);
-ss.innerHTML='<option value="">— Elegí el campo —</option>'+sitios.map(s=>`<option value="${s.id}">${esc(s.nombre)}</option>`).join('');
+ss.innerHTML='<option value="">— Elegí el campo —</option>'+sitios.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('');
 ss.value=sitios.some(s=>s.id===cur)?cur:(sitios.length===1?sitios[0].id:'');
 const sid=ss.value;
 eqLista=[...new Set(listaEq.filter(e=>!e.s||e.s===sid).map(e=>e.n))];
@@ -20,13 +20,13 @@ const es=$('equipoSel'),ce=es.value,h=eqLista.length>0;
 es.innerHTML='<option value="">— Elegí el equipo —</option>'+eqLista.map(n=>`<option>${esc(n)}</option>`).join('');
 if(eqLista.includes(ce))es.value=ce;
 es.classList.toggle('hide',!h);$('equipo').classList.toggle('hide',h);
-$('listaEq').innerHTML=listaEq.map(e=>`<div class="row"><div><b>${esc(e.n)}</b><br><small>${e.s?esc(nSit(e.s)):'Todos los campos'}</small></div><button class="x" data-n="${esc(e.n)}" data-s="${e.s||''}" aria-label="Quitar equipo ${esc(e.n)}">🗑</button></div>`).join('')||'<div class="st">Sin equipos: se escriben a mano.</div>';
+$('listaEq').innerHTML=listaEq.map(e=>`<div class="row"><div><b>${esc(e.n)}</b><br><small>${e.s?esc(nSit(e.s)):'Todos los campos'}</small></div><button class="x" data-n="${esc(e.n)}" data-s="${esc(e.s||'')}" aria-label="Quitar equipo ${esc(e.n)}">🗑</button></div>`).join('')||'<div class="st">Sin equipos: se escriben a mano.</div>';
 pintarSitios();
 }
 function pintarSitios(){
-$('listaSitios').innerHTML=sitios.map(s=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>${esc(s.nombre)}</b><b>${litros(stock[s.id])}</b></div><div style="display:flex;gap:8px;margin-top:6px"><button class="chip" data-a="mas" data-s="${s.id}">＋ Cargar cisterna</button><button class="chip" data-a="fijar" data-s="${s.id}">Fijar stock</button><button class="x" data-a="del" data-s="${s.id}" aria-label="Eliminar campo ${esc(s.nombre)}">🗑</button></div></div>`).join('')||'<div class="st">Todavía no hay campos.</div>';
+$('listaSitios').innerHTML=sitios.map(s=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>${esc(s.nombre)}</b><b>${litros(stock[s.id])}</b></div><div style="display:flex;gap:8px;margin-top:6px"><button class="chip" data-a="mas" data-s="${esc(s.id)}">＋ Cargar cisterna</button><button class="chip" data-a="fijar" data-s="${esc(s.id)}">Fijar stock</button><button class="x" data-a="del" data-s="${esc(s.id)}" aria-label="Eliminar campo ${esc(s.nombre)}">🗑</button></div></div>`).join('')||'<div class="st">Todavía no hay campos.</div>';
 const v=$('eqSitio').value;
-$('eqSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${s.id}">${esc(s.nombre)}</option>`).join('');
+$('eqSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('');
 $('eqSitio').value=v;
 }
 async function bajarSitios(){
@@ -93,7 +93,7 @@ function renderRes(){
 const ms=[...new Set([new Date().toISOString().slice(0,7),...panel().map(r=>r.f.slice(0,7))])].sort().reverse();
 $('mes').innerHTML=ms.map(m=>`<option ${m===mes?'selected':''}>${m}</option>`).join('');
 $('fBox').classList.toggle('hide',!sitios.length);
-$('fSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${s.id}" ${s.id===fSit?'selected':''}>${esc(s.nombre)}</option>`).join('');
+$('fSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${esc(s.id)}" ${s.id===fSit?'selected':''}>${esc(s.nombre)}</option>`).join('');
 $('stockBox').innerHTML=sitios.length?'<h3 style="margin-top:0">Cisternas (litros que quedan)</h3>'+sitios.map(s=>{const v=stock[s.id];return `<div class="row"><b>${esc(s.nombre)}</b><b style="font-size:20px;${v<=0?'color:#c62828':''}">${litros(v)}</b></div>`}).join(''):'';
 const l=panel().filter(r=>r.f.startsWith(mes)&&(!fSit||r.sitio===fSit));
 $('resTot').textContent=`${l.length} cargas · ${sum(l).toFixed(1)} L en el mes`;
@@ -105,8 +105,8 @@ let editSid='',ingr=[];
 function pintarCargas(l){
 const S=new Set(remoto.filas.map(x=>x.sid));
 $('listaC').innerHTML=l.filter(r=>S.has(r.sid)).sort((a,b)=>b.f.localeCompare(a.f)).slice(0,40).map(r=>r.sid===editSid?
-`<div class="row" style="display:block"><label for="eL" style="margin-top:0">Litros</label><input id="eL" type="number" step="0.01" value="${r.l}"><label for="eE">Equipo</label><input id="eE" value="${esc(r.eq)}"><div class="two"><div><label for="eH">Horómetro</label><input id="eH" type="number" step="0.1" value="${r.h||''}"></div><div><label for="eT">Lote</label><input id="eT" value="${esc(r.lote)}"></div></div><label for="eS">Campo</label><select id="eS"><option value="">(sin campo)</option>${sitios.map(s=>`<option value="${s.id}" ${s.id===r.sitio?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" data-c="g" data-i="${r.sid}">Guardar</button><button class="chip" data-c="c">Cancelar</button></div></div>`:
-`<div class="row"><div style="flex:1"><b>${r.l} L</b> · ${esc(r.eq)}<br><small>${esc(r.quien)}${r.sitio?' · '+esc(nSit(r.sitio)):''} · ${fmtF(r.f)}${r.h?' · '+r.h+' hs':''}${r.lote?' · '+esc(r.lote):''}</small></div><button class="x" data-c="e" data-i="${r.sid}" aria-label="Editar carga de ${esc(r.eq)}">✏️</button><button class="x" data-c="b" data-i="${r.sid}" aria-label="Eliminar carga de ${esc(r.eq)}">🗑</button></div>`).join('')||'<div class="st">Sin cargas.</div>';
+`<div class="row" style="display:block"><label for="eL" style="margin-top:0">Litros</label><input id="eL" type="number" step="0.01" value="${r.l}"><label for="eE">Equipo</label><input id="eE" value="${esc(r.eq)}"><div class="two"><div><label for="eH">Horómetro</label><input id="eH" type="number" step="0.1" value="${r.h||''}"></div><div><label for="eT">Lote</label><input id="eT" value="${esc(r.lote)}"></div></div><label for="eS">Campo</label><select id="eS"><option value="">(sin campo)</option>${sitios.map(s=>`<option value="${esc(s.id)}" ${s.id===r.sitio?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" data-c="g" data-i="${esc(r.sid)}">Guardar</button><button class="chip" data-c="c">Cancelar</button></div></div>`:
+`<div class="row"><div style="flex:1"><b>${r.l} L</b> · ${esc(r.eq)}<br><small>${esc(r.quien)}${r.sitio?' · '+esc(nSit(r.sitio)):''} · ${fmtF(r.f)}${r.h?' · '+r.h+' hs':''}${r.lote?' · '+esc(r.lote):''}</small></div><button class="x" data-c="e" data-i="${esc(r.sid)}" aria-label="Editar carga de ${esc(r.eq)}">✏️</button><button class="x" data-c="b" data-i="${esc(r.sid)}" aria-label="Eliminar carga de ${esc(r.eq)}">🗑</button></div>`).join('')||'<div class="st">Sin cargas.</div>';
 }
 $('listaC').onclick=async e=>{
 const c=e.target.dataset.c,i=e.target.dataset.i;if(!c)return;
@@ -130,7 +130,7 @@ const {data,error}=await sb.from('ingresos').select('id,sitio_id,litros,created_
 if(error)return falla('movimientos',error);ingr=data;pintarIng();
 }
 function pintarIng(){
-$('listaIng').innerHTML=ingr.map(x=>`<div class="row"><div><b>${x.litros>0?'+':''}${Math.round(x.litros)} L</b> · ${esc(nSit(x.sitio_id))}<br><small>${fmtF(x.created_at)}</small></div><button class="x" data-m="${x.id}" aria-label="Eliminar movimiento de cisterna: ${Math.round(x.litros)} litros, ${fmtF(x.created_at)} en ${esc(nSit(x.sitio_id))}">🗑</button></div>`).join('')||'<div class="st">Sin movimientos.</div>';
+$('listaIng').innerHTML=ingr.map(x=>`<div class="row"><div><b>${x.litros>0?'+':''}${Math.round(x.litros)} L</b> · ${esc(nSit(x.sitio_id))}<br><small>${fmtF(x.created_at)}</small></div><button class="x" data-m="${esc(x.id)}" aria-label="Eliminar movimiento de cisterna: ${Math.round(x.litros)} litros, ${fmtF(x.created_at)} en ${esc(nSit(x.sitio_id))}">🗑</button></div>`).join('')||'<div class="st">Sin movimientos.</div>';
 }
 $('listaIng').onclick=async e=>{
 const id=e.target.dataset.m;if(!id||sinRed()||!confirm('¿Borrar este movimiento? El stock se recalcula.'))return;
@@ -141,7 +141,7 @@ bajarStock();
 
 function pintarMiembros(){
 const ms=(remoto.miembros||[]).filter(x=>x&&x.id);
-$('listaM').innerHTML=ms.map(x=>`<div class="row"><div style="flex:1"><b>${esc(x.nombre||((x.email||'').split('@')[0])||'Usuario')}</b>${x.baja?' · <small>de baja</small>':''}<br><small>${esc(x.email||'Sin email')} · ${x.rol==='ADMIN'?'Patrón':'Maquinista'}</small></div>${x.rol==='ADMIN'?'':`<button class="x" data-u="e" data-i="${x.id}" aria-label="Editar nombre de ${esc(x.nombre||x.email)}">✏️</button><button class="x" data-u="${x.baja?'a':'b'}" data-i="${x.id}" aria-label="${x.baja?'Reactivar acceso de ':'Dar de baja a '}${esc(x.nombre||x.email)}">${x.baja?'↩️':'🗑'}</button>`}</div>`).join('');
+$('listaM').innerHTML=ms.map(x=>`<div class="row"><div style="flex:1"><b>${esc(x.nombre||((x.email||'').split('@')[0])||'Usuario')}</b>${x.baja?' · <small>de baja</small>':''}<br><small>${esc(x.email||'Sin email')} · ${x.rol==='ADMIN'?'Patrón':'Maquinista'}</small></div>${x.rol==='ADMIN'?'':`<button class="x" data-u="e" data-i="${esc(x.id)}" aria-label="Editar nombre de ${esc(x.nombre||x.email)}">✏️</button><button class="x" data-u="${x.baja?'a':'b'}" data-i="${esc(x.id)}" aria-label="${x.baja?'Reactivar acceso de ':'Dar de baja a '}${esc(x.nombre||x.email)}">${x.baja?'↩️':'🗑'}</button>`}</div>`).join('');
 }
 $('listaM').onclick=async e=>{
 const u=e.target.dataset.u,i=e.target.dataset.i;if(!u||sinRed())return;
