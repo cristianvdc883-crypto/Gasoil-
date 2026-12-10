@@ -16,6 +16,12 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.
 document.querySelectorAll('[data-dpane]').forEach(b=>b.onclick=()=>mostrarDatosPane(b.dataset.dpane));
 document.querySelectorAll('[data-ppane]').forEach(b=>b.onclick=()=>mostrarPlatPane(b.dataset.ppane));
 document.querySelectorAll('[data-apane]').forEach(b=>b.onclick=()=>mostrarCuentaPane(b.dataset.apane));
+document.querySelectorAll('[data-loadpane]').forEach(b=>b.onclick=()=>mostrarLoadPane(b.dataset.loadpane));
+function mostrarLoadPane(p){
+ $('loadRegisterPane').classList.toggle('hide',p!=='registro');
+ $('loadHistoryPane').classList.toggle('hide',p!=='historial');
+ document.querySelectorAll('[data-loadpane]').forEach(b=>b.classList.toggle('on',b.dataset.loadpane===p));
+}
 function mostrarCuentaPane(p){
  $('accountSubscription').classList.toggle('hide',p!=='suscripcion');
  $('accountHistory').classList.toggle('hide',p!=='historial');
@@ -34,6 +40,7 @@ function mostrarDatosPane(p){
 function show(v){
 document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+if(v==='cargar')mostrarLoadPane('registro');
 if(v==='plat'){mostrarPlatPane('configuracion');pintarPlat()}
 if(v==='cuenta'){mostrarCuentaPane('suscripcion');pintarCuenta()}
 if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){mostrarDatosPane('gestion');renderInfo();sync().then(renderInfo)}
