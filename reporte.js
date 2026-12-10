@@ -37,8 +37,7 @@ function pintar(){
   let box=$('repLoteBox');
   if(!box){
     box=document.createElement('div');box.id='repLoteBox';
-    const a=$('resDuenoBox')||$('alertasBox');
-    if(a)a.after(box);else card.insertBefore(box,card.firstChild);
+    card.appendChild(box);
     box.onchange=e=>{
       const id=e.target.id;
       if(id==='lrSel'){sel=e.target.value;localStorage.setItem(KS,sel)}
