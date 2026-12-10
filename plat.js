@@ -31,7 +31,7 @@ await traerCot();$('aCot').value=COT?COT.v:'';
 renderPlat();
 }
 function formPago(id){
-return `<div style="margin-top:8px"><label for="gM" style="margin-top:0">Monto cobrado ($)</label><input id="gM" type="number" inputmode="decimal"><div class="st" id="gH"></div><div class="two"><div><label for="gD">Medio</label><select id="gD"><option>Transferencia</option><option>MercadoPago</option><option>Efectivo</option><option>Otro</option></select></div><div><label for="gN">Días que paga</label><input id="gN" type="number" inputmode="numeric" value="30"></div></div><label for="gV">Vence el</label><input id="gV" type="date"><label for="gT">Nota (opcional)</label><input id="gT"><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" data-a="pagoOk" data-c="${id}">Guardar pago</button><button class="chip" data-a="pagoNo">Cancelar</button></div></div>`;
+return `<div style="margin-top:8px"><label for="gM" style="margin-top:0">Monto cobrado ($)</label><input id="gM" type="number" inputmode="decimal"><div class="st" id="gH"></div><div class="two"><div><label for="gD">Medio</label><select id="gD"><option>Transferencia</option><option>MercadoPago</option><option>Efectivo</option><option>Otro</option></select></div><div><label for="gN">Días que paga</label><input id="gN" type="number" inputmode="numeric" value="30"></div></div><label for="gV">Vence el</label><input id="gV" type="date"><label for="gT">Nota (opcional)</label><input id="gT"><div style="display:flex;gap:8px;margin-top:10px"><button class="chip" data-a="pagoOk" data-c="${esc(id)}">Guardar pago</button><button class="chip" data-a="pagoNo">Cancelar</button></div></div>`;
 }
 function filaCli(c,i,falta){
 const sus=!c.activo,ven=!sus&&c.vence&&falta(c)<0;
