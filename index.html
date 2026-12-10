@@ -142,6 +142,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .row img{width:56px;height:56px}
 }
 
+
+/* Jerarquía visual del panel y los reportes generados dinámicamente */
+#resDuenoBox,#repLoteBox{border-top:1px solid var(--bd);margin-top:18px;padding-top:16px}
+#resDuenoBox h3,#repLoteBox h3{margin-top:20px}
+#resDuenoBox>div[style*="font-size:28px"],#repLoteBox>div[style*="font-size:28px"]{
+ color:var(--gd);font-size:clamp(27px,4vw,34px)!important;
+ letter-spacing:-.8px;line-height:1.15;margin:8px 0 4px;
+}
+#resDuenoBox .row,#repLoteBox .row{padding:13px 10px;border-radius:10px}
+#resDuenoBox .row:nth-child(even),#repLoteBox .row:nth-child(even){background:var(--bg)}
+#resDuenoBox .chip,#repLoteBox .chip{min-height:38px}
+#stockBox{padding-bottom:4px}
+#stockBox .row b:last-child{font-variant-numeric:tabular-nums}
+#listaC .row,#listaIng .row,#listaM .row,#listaEq .row{overflow-wrap:anywhere}
+@media(max-width:520px){
+ #resDuenoBox,#repLoteBox{margin-top:14px;padding-top:13px}
+ #resDuenoBox .row,#repLoteBox .row{padding:12px 7px}
+}
+
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
