@@ -418,6 +418,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .data-management-grid.hide,.platform-pane-grid.hide{display:none!important}
 
 .cli .i small{white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow:visible;text-overflow:clip}
+/* Formularios de clientes: las acciones no se comprimen en móviles estrechos */
+#pClientes div[style*="display:flex"][style*="margin-top:10px"]{flex-wrap:wrap}
+#pClientes div[style*="display:flex"][style*="margin-top:10px"] button{flex:1 1 120px;min-width:0;min-height:42px;white-space:normal}
+@media(max-width:360px){#pClientes div[style*="display:flex"][style*="margin-top:10px"] button{flex-basis:100%}}
 /* Filas dinámicas: el texto largo no debe empujar botones fuera de pantalla */
 .row>div{min-width:0;overflow-wrap:anywhere}
 /* Listas de gestión: permitir que las acciones se acomoden en celulares angostos */
