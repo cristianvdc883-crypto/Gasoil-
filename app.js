@@ -20,22 +20,22 @@ document.querySelectorAll('[data-loadpane]').forEach(b=>b.onclick=()=>mostrarLoa
 function mostrarLoadPane(p){
  $('loadRegisterPane').classList.toggle('hide',p!=='registro');
  $('loadHistoryPane').classList.toggle('hide',p!=='historial');
- document.querySelectorAll('[data-loadpane]').forEach(b=>b.classList.toggle('on',b.dataset.loadpane===p));
+ document.querySelectorAll('[data-loadpane]').forEach(b=>{const active=b.dataset.loadpane===p;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))});
 }
 function mostrarCuentaPane(p){
  $('accountSubscription').classList.toggle('hide',p!=='suscripcion');
  $('accountHistory').classList.toggle('hide',p!=='historial');
- document.querySelectorAll('[data-apane]').forEach(b=>b.classList.toggle('on',b.dataset.apane===p));
+ document.querySelectorAll('[data-apane]').forEach(b=>{const active=b.dataset.apane===p;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))});
 }
 function mostrarPlatPane(p){
  $('platformConfig').classList.toggle('hide',p!=='configuracion');
  $('platformClients').classList.toggle('hide',p!=='clientes');
- document.querySelectorAll('[data-ppane]').forEach(b=>b.classList.toggle('on',b.dataset.ppane===p));
+ document.querySelectorAll('[data-ppane]').forEach(b=>{const active=b.dataset.ppane===p;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))});
 }
 function mostrarDatosPane(p){
  $('datosGestion').classList.toggle('hide',p!=='gestion');
  $('datosHerramientas').classList.toggle('hide',p!=='herramientas');
- document.querySelectorAll('[data-dpane]').forEach(b=>b.classList.toggle('on',b.dataset.dpane===p));
+ document.querySelectorAll('[data-dpane]').forEach(b=>{const active=b.dataset.dpane===p;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))});
 }
 function show(v){
 document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
