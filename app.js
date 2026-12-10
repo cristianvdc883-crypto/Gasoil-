@@ -13,12 +13,18 @@ const st=t=>$('st').textContent=t;
 function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
 const fmtF=f=>new Date(f).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('[data-dpane]').forEach(b=>b.onclick=()=>mostrarDatosPane(b.dataset.dpane));
+function mostrarDatosPane(p){
+ $('datosGestion').classList.toggle('hide',p!=='gestion');
+ $('datosHerramientas').classList.toggle('hide',p!=='herramientas');
+ document.querySelectorAll('[data-dpane]').forEach(b=>b.classList.toggle('on',b.dataset.dpane===p));
+}
 function show(v){
 document.querySelectorAll('section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
 if(v==='plat')pintarPlat();
 if(v==='cuenta')pintarCuenta();
-if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){renderInfo();sync().then(renderInfo)}
+if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){mostrarDatosPane('gestion');renderInfo();sync().then(renderInfo)}
 }
 function openForm(){
 $('form').classList.remove('hide');
