@@ -39,11 +39,11 @@ const est=sus?'sus':ven?'bad':'ok';
 const fe=c.vence?(ven?'Vencido ':'Vence ')+dd(c.vence+'T00:00:00'):'Sin vencimiento';
 const linea=(sus?'Suspendido · ':'')+fe+' · '+c.usuarios+'/'+c.max_devices+' usuarios'+(COT?' · '+peso(montoDe(30)):'');
 const menu=menuId===c.campo_id?`<div class="menu"><button data-a="usuarios" data-c="${esc(c.campo_id)}">Usuarios</button><button data-a="fecha" data-c="${esc(c.campo_id)}">Cambiar vencimiento</button><button data-a="${sus?'reactivar':'suspender'}" data-c="${esc(c.campo_id)}">${sus?'Reactivar':'Suspender'}</button><button class="del" data-a="borrar" data-c="${esc(c.campo_id)}" data-n="${esc(c.nombre)}">Borrar cuenta</button></div>`:'';
-return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div class="cli"><span class="dot ${est}"></span><div class="i"><b>${esc(c.nombre)}</b><small>${esc(c.patron||'')}</small><small class="${ven?'bad':''}">${linea}</small></div><button class="pay" data-a="pago" data-c="${esc(c.campo_id)}" aria-label="Registrar pago para ${esc(c.nombre)}">+ Pago</button><button class="ic" data-a="menu" data-c="${esc(c.campo_id)}" aria-label="Más opciones para ${esc(c.nombre)}" aria-haspopup="true" aria-expanded="${menuId===c.campo_id?'true':'false'}">⋮</button></div>${menu}${pagoId===c.campo_id?formPago(c.campo_id):''}${fechaId===c.campo_id?formFecha(c):''}</div>`;
+return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div class="cli"><span class="dot ${est}"></span><div class="i"><b>${esc(c.nombre)}</b><small>${esc(c.patron||'')}</small><small class="${ven?'bad':''}">${esc(linea)}</small></div><button class="pay" data-a="pago" data-c="${esc(c.campo_id)}" aria-label="Registrar pago para ${esc(c.nombre)}">+ Pago</button><button class="ic" data-a="menu" data-c="${esc(c.campo_id)}" aria-label="Más opciones para ${esc(c.nombre)}" aria-haspopup="true" aria-expanded="${menuId===c.campo_id?'true':'false'}">⋮</button></div>${menu}${pagoId===c.campo_id?formPago(c.campo_id):''}${fechaId===c.campo_id?formFecha(c):''}</div>`;
 }
 function renderPlat(){
 resumenPrecio();
-$('pCodigos').innerHTML=CD.map(c=>`<div class="row"><div><b style="font-size:18px">${esc(c.codigo)}</b><br><small>${c.max_devices} usuarios · ${c.dias?c.dias+' días':'sin vencimiento'}</small></div><button class="chip" data-k="${esc(c.codigo)}">Copiar</button></div>`).join('')||'<div class="st">No hay códigos sin usar.</div>';
+$('pCodigos').innerHTML=CD.map(c=>`<div class="row"><div><b style="font-size:18px">${esc(c.codigo)}</b><br><small>${esc(c.max_devices)} usuarios · ${c.dias?esc(c.dias)+' días':'sin vencimiento'}</small></div><button class="chip" data-k="${esc(c.codigo)}">Copiar</button></div>`).join('')||'<div class="st">No hay códigos sin usar.</div>';
 const hoy=new Date();hoy.setHours(0,0,0,0);
 const falta=c=>Math.round((new Date(c.vence+'T00:00:00')-hoy)/864e5);
 const pv=CL.filter(c=>c.vence&&falta(c)<=7).sort((x,y)=>x.vence.localeCompare(y.vence));
@@ -57,7 +57,7 @@ const act=d=>{$('gM').value=montoDe(d);$('gH').textContent=hint(d)};
 const d0=parseInt($('gN').value)||30;$('gV').value=sumDias(base,d0);act(d0);
 $('gN').oninput=()=>{const d=parseInt($('gN').value)||0;if(d>0)$('gV').value=sumDias(base,d);act(d)};
 $('gV').oninput=()=>{const d=difDias(base,$('gV').value);if(d>0){$('gN').value=d;act(d)}}}
-$('pPagos').innerHTML=PG.slice(0,50).map(x=>`<div class="row"><div style="flex:1"><b>${peso(+x.monto)}</b> · ${esc(x.campo)}<br><small>${esc(x.medio)} · +${x.dias} días${x.usd?' · USD '+(+x.usd).toFixed(2)+' a $ '+(+x.cotizacion).toLocaleString('es-AR'):''} · ${dd(x.creado)}${x.nota?' · '+esc(x.nota):''}</small></div><button class="x" data-x="${esc(x.id)}" aria-label="Anular pago de ${esc(x.campo)} por ${peso(+x.monto)}">🗑</button></div>`).join('')||'<div class="st">Todavía no hay pagos.</div>';
+$('pPagos').innerHTML=PG.slice(0,50).map(x=>`<div class="row"><div style="flex:1"><b>${peso(+x.monto)}</b> · ${esc(x.campo)}<br><small>${esc(x.medio)} · +${esc(x.dias)} días${x.usd?' · USD '+(+x.usd).toFixed(2)+' a $ '+(+x.cotizacion).toLocaleString('es-AR'):''} · ${dd(x.creado)}${x.nota?' · '+esc(x.nota):''}</small></div><button class="x" data-x="${esc(x.id)}" aria-label="Anular pago de ${esc(x.campo)} por ${peso(+x.monto)}">🗑</button></div>`).join('')||'<div class="st">Todavía no hay pagos.</div>';
 }
 $('pCrear').onclick=async()=>{
 if(sinRed())return;
