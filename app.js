@@ -4,7 +4,7 @@ let sb=null;try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 let recup=/type=recovery/.test(location.hash);
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recup=true;show('nueva')}});
 let regs=load(),thumb='',mes=new Date().toISOString().slice(0,7),perfil=null,pos=null,destino='litros',chipT='litros';
-let remoto=JSON.parse(localStorage.getItem('remoto')||'null')||{filas:[],miembros:[]};
+let remoto={filas:[],miembros:[]};try{const r=JSON.parse(localStorage.getItem('remoto')||'null');if(r&&typeof r==='object'){if(Array.isArray(r.filas))remoto.filas=r.filas;if(Array.isArray(r.miembros))remoto.miembros=r.miembros}}catch(e){}
 regs.forEach(r=>{if(!r.sid){r.sid=crypto.randomUUID();r.ok=0}});
 function load(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}}
 function persist(){try{localStorage.setItem(K,JSON.stringify(regs));return true}catch(e){alert('No se pudo guardar: sin espacio.');return false}}
