@@ -292,4 +292,29 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="reporte.js"></script>
 <script>arrancar();</script>
 </body></html>
-  
+
+/* Acceso y flujo de carga: jerarquía clara sin alterar campos ni comportamiento */
+#v-auth,#v-nueva{padding-top:clamp(18px,6vh,64px)}
+#v-auth>.card,#v-nueva>.card{max-width:560px;margin-left:auto;margin-right:auto;padding:clamp(20px,4vw,30px)}
+#v-auth h3,#v-nueva h3{color:var(--gd);text-transform:none;letter-spacing:0;font-size:16px}
+#v-auth input:not([type=checkbox]),#v-nueva input{background:var(--card)}
+#aAcepto{accent-color:var(--g)}
+#v-auth #aMsg,#v-nueva #nMsg{display:block;min-height:1.5em;margin-top:10px}
+#v-cargar>#btnFoto{min-height:64px;font-size:18px}
+#v-cargar>#sinFoto{max-width:420px;display:block;margin-left:auto;margin-right:auto}
+#v-cargar>#form{border-color:color-mix(in srgb,var(--g) 35%,var(--bd))}
+#v-cargar>#form .prev{display:block;background:var(--bg);min-height:44px}
+#v-cargar>#form #guardar{min-height:54px}
+#v-cargar> .card:not(#form){margin-top:20px}
+#v-cargar #lista:empty:after{content:"Todavía no hay cargas para mostrar.";display:block;color:var(--mu);font-size:14px;padding:12px 0}
+@media(min-width:760px){
+ #v-cargar{max-width:860px;margin:0 auto}
+ #v-cargar>#btnFoto{max-width:520px;display:block;margin:0 auto}
+ #v-cargar>#form{max-width:860px;margin:18px auto 0}
+ #v-cargar>#sinFoto{margin-top:10px}
+}
+@media(max-width:520px){
+ #v-auth,#v-nueva{padding-top:12px}
+ #v-auth>.card,#v-nueva>.card{padding:18px}
+}
+
