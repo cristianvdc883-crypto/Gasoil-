@@ -128,7 +128,7 @@ function render(){
 const opt=a=>[...new Set(a.filter(Boolean))].map(e=>`<option value="${esc(e)}">`).join('');
 $('equipos').innerHTML=opt(regs.map(r=>r.eq));$('lotes').innerHTML=opt(regs.map(r=>r.lote));
 const rec=historial();
-$('lista').innerHTML=rec.length?rec.map(r=>`<div class="row">${r.img?`<img src="${r.img}">`:''}<div style="flex:1"><b>${r.l} L</b> · ${esc(r.eq)}<br><small>${fmtF(r.f)}${r.h?' · '+r.h+' hs':''}${r.lote?' · '+esc(r.lote):''}${r.ok?' · ✔ guardada':' · ⏳ sin subir'}</small></div>${r.ok?'':`<button class="x" data-d="${r.id}" aria-label="Eliminar carga pendiente de sincronización">🗑</button>`}</div>`).join(''):'<div class="st">Todavía no hay cargas.</div>';
+$('lista').innerHTML=rec.length?rec.map(r=>`<div class="row">${r.img?`<img src="${esc(r.img)}" alt="Foto de la carga">`:''}<div style="flex:1"><b>${r.l} L</b> · ${esc(r.eq)}<br><small>${fmtF(r.f)}${r.h?' · '+r.h+' hs':''}${r.lote?' · '+esc(r.lote):''}${r.ok?' · ✔ guardada':' · ⏳ sin subir'}</small></div>${r.ok?'':`<button class="x" data-d="${r.id}" aria-label="Eliminar carga pendiente de sincronización">🗑</button>`}</div>`).join(''):'<div class="st">Todavía no hay cargas.</div>';
 }
 $('lista').onclick=e=>{const id=e.target.dataset.d;if(id&&confirm('¿Borrar esta carga?')){regs=regs.filter(r=>r.id!=id);persist();render()}};
 function lph(list){
