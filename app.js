@@ -147,10 +147,25 @@ $('exp').onclick=()=>bajar(JSON.stringify(regs),'application/json','gasoil-backu
 $('imp2').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{
 const f=e.target.files[0];e.target.value='';if(!f)return;
-try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;
-const ids=new Set(regs.map(r=>r.id));let n=0;
-a.forEach(r=>{if(r&&r.id&&r.l&&r.eq&&!ids.has(r.id)){r.sid=r.sid||crypto.randomUUID();r.ok=0;regs.push(r);n++}});
-persist();render();alert(n+' cargas importadas.')}catch(x){alert('Archivo inválido.')}
+try{
+const a=JSON.parse(await f.text());if(!Array.isArray(a))throw new Error('formato');
+const ids=new Set(regs.map(r=>String(r.id))),sids=new Set(regs.map(r=>r.sid).filter(Boolean));
+const nuevas=[];
+for(const r of a){
+if(!r||typeof r!=='object'||Array.isArray(r))continue;
+const l=Number(r.l),eq=typeof r.eq==='string'?r.eq.trim():'',fecha=typeof r.f==='string'?r.f:'';
+if(!(Number.isFinite(l)&&l>0)||!eq||!/^\\d{4}-\\d{2}-\\d{2}/.test(fecha)||!Number.isFinite(new Date(fecha).getTime()))continue;
+const id=r.id==null?'':String(r.id);
+if(id&&ids.has(id))continue;
+let sid=typeof r.sid==='string'&&r.sid.trim()?r.sid.trim():crypto.randomUUID();
+if(sids.has(sid))sid=crypto.randomUUID();
+const h=Number(r.h),lat=Number(r.lat),lng=Number(r.lng);
+nuevas.push({id:r.id??Date.now()+nuevas.length,sid,ok:0,sitio_id:typeof r.sitio_id==='string'?r.sitio_id:null,eq,l,h:Number.isFinite(h)&&h>0?h:0,lote:typeof r.lote==='string'?r.lote:'',f:fecha.slice(0,16),img:typeof r.img==='string'&&r.img.startsWith('data:image/')?r.img:'',...(Number.isFinite(lat)?{lat}:{}),...(Number.isFinite(lng)?{lng}:{})});
+ids.add(id);sids.add(sid);
+}
+const anteriores=regs;regs=regs.concat(nuevas);
+if(!persist()){regs=anteriores;return}
+render();alert(nuevas.length+' cargas importadas.')}catch(x){alert('Archivo inválido o incompatible. No se importaron datos.')}
 };
 if($('xPer')){
 const cargarXl=()=>new Promise((ok,no)=>{if(typeof armarXlsx==='function')return ok();const t=document.createElement('script');t.src='xlsx.js';t.onload=()=>typeof armarXlsx==='function'?ok():no(new Error('xlsx.js incompleto'));t.onerror=()=>no(new Error('no se encontró xlsx.js'));document.head.appendChild(t)});
