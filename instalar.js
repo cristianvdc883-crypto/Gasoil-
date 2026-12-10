@@ -32,10 +32,10 @@ if(h)h.insertAdjacentElement('afterend',banner);else document.body.insertBefore(
 document.getElementById('iBtn').onclick=instalar;
 document.getElementById('iNo').onclick=function(){ocultar();try{localStorage.setItem(K,String(Date.now()))}catch(x){}};
 }
-var d=document.getElementById('v-datos');
+var d=document.getElementById('datosHerramientas')||document.getElementById('v-datos');
 if(d){
 var c=document.createElement('div');
-c.className='card';
+c.className='card data-card';
 c.innerHTML='<h3 style="margin-top:0">Instalar la app</h3><div class="st">Agregá Gasoil Campo a tu pantalla de inicio para abrirla como una app.</div><button class="sec" id="iBtn2">📲 Instalar en la pantalla de inicio</button>';
 d.appendChild(c);
 document.getElementById('iBtn2').onclick=instalar;
