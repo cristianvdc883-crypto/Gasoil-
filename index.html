@@ -119,6 +119,29 @@ a{color:var(--g);font-weight:650}
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+
+/* Pulido responsive: evita desbordes y mejora el uso táctil en celulares */
+.two{align-items:end}
+.two>div{min-width:0}
+.two input,.two select{min-width:0}
+.card,.row,.cli{min-width:0}
+button{min-height:42px}
+nav button{min-height:54px}
+input[type=checkbox],input[type=radio]{accent-color:var(--g)}
+input::placeholder{color:var(--mu);opacity:.72}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:380px){
+ .two{flex-direction:column;align-items:stretch;gap:2px}
+ .two>div{width:100%}
+ .hdr{flex-wrap:wrap}
+ .hdr button{margin-left:auto}
+ nav button{padding-left:1px;padding-right:1px;font-size:9px}
+}
+@media(min-width:760px){
+ .row,.cli{gap:16px}
+ .row img{width:56px;height:56px}
+}
+
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
