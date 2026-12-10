@@ -8,14 +8,14 @@ const money=n=>'$ '+Math.round(n).toLocaleString('es-AR');
 const litrosTxt=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+' L';
 const suma=l=>l.reduce((a,r)=>a+r.l,0);
 const cargasTxt=n=>n+(n===1?' carga':' cargas');
-const dia=f=>new Date(f).toLocaleDateString('es-AR');
+const dia=f=>{const d=new Date(f);return Number.isFinite(d.getTime())?d.toLocaleDateString('es-AR'):'Fecha no disponible'};
 const ingresos=()=>{try{const x=JSON.parse(localStorage.getItem(KI)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch(e){return{}}};
 
 function listaLotes(){
   const m=new Map();
   panel().forEach(r=>{
     const k=clave(r),e=m.get(k)||{k,n:k===SIN?'(sin lote)':String(r.lote||'').trim(),u:''};
-    if(r.f>e.u)e.u=r.f;
+    if(String(r.f||'')>String(e.u||''))e.u=String(r.f||'');
     m.set(k,e);
   });
   return [...m.values()].sort((a,b)=>b.u.localeCompare(a.u));
@@ -50,7 +50,7 @@ function pintar(){
   if(!ls.length){box.innerHTML='';return}
   if(!ls.some(x=>x.k===sel))sel=ls[0].k;
   const mesAct=nowLocal().slice(0,7);
-  const datos=panel().filter(r=>clave(r)===sel&&(!fSit||r.sitio===fSit)&&(per==='todo'||r.f.startsWith(mesAct))).sort((a,b)=>a.f.localeCompare(b.f));
+  const datos=panel().filter(r=>clave(r)===sel&&(!fSit||r.sitio===fSit)&&(per==='todo'||String(r.f||'').startsWith(mesAct))).sort((a,b)=>String(a.f||'').localeCompare(String(b.f||'')));
   const tot=suma(datos),p=precio();
   const opts=ls.map(x=>`<option value="${esc(x.k)}" ${x.k===sel?'selected':''}>${esc(x.n)}</option>`).join('');
   let html=`<h3 style="margin-top:0">Reporte por lote</h3><label for="lrSel" style="margin-top:0">Lote o trabajo</label><select id="lrSel">${opts}</select>`
