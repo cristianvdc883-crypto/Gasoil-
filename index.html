@@ -104,6 +104,21 @@ a{color:var(--g);font-weight:650}
  nav button{font-size:10px}
 }
 
+
+/* Ajustes de distribución para pantallas amplias y accesibilidad */
+@media(min-width:760px){
+ #v-datos:not(.hide),#v-plat:not(.hide),#v-cuenta:not(.hide){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;align-items:start;
+ }
+ #v-datos>.card,#v-plat>.card,#v-cuenta>.card{margin-top:0;min-width:0}
+ #v-datos>.card:last-child{grid-column:1/-1}
+ #v-cuenta>#cBanner{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est"></span><button id="salir">Salir</button></div>
