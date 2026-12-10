@@ -3,7 +3,7 @@ const SB_URL='https://wzozpqcsypdszueitpzo.supabase.co',SB_KEY='eyJhbGciOiJIUzI1
 let sb=null;try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 let recup=/type=recovery/.test(location.hash);
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recup=true;show('nueva')}});
-let regs=load(),thumb='',mes=new Date().toISOString().slice(0,7),perfil=null,pos=null,destino='litros',chipT='litros';
+let regs=load(),thumb='',mes=nowLocal().slice(0,7),perfil=null,pos=null,destino='litros',chipT='litros';
 let remoto={filas:[],miembros:[]};try{const r=JSON.parse(localStorage.getItem('remoto')||'null');if(r&&typeof r==='object'){if(Array.isArray(r.filas))remoto.filas=r.filas;if(Array.isArray(r.miembros))remoto.miembros=r.miembros}}catch(e){}
 regs.forEach(r=>{if(!r.sid){r.sid=crypto.randomUUID();r.ok=0}});
 function load(){try{const a=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(a)?a.filter(r=>r&&typeof r==='object'&&!Array.isArray(r)):[]}catch(e){return[]}}
