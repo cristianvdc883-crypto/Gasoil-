@@ -178,7 +178,7 @@ desde+=500;
 const locales=new Map(regs.filter(r=>r&&r.sid).map(r=>[r.sid,r]));
 copia=todas.map(r=>{
 const local=locales.get(r.sync_id);
-return {id:r.sync_id,sid:r.sync_id,ok:1,sitio_id:r.sitio_id||null,eq:r.maquina,l:Number(r.litros),h:Number(r.horometro)||0,lote:r.lote||'',f:loc(r.created_at),img:local&&typeof local.img==='string'?local.img:'',...(Number.isFinite(Number(r.lat))?{lat:Number(r.lat)}:{}),...(Number.isFinite(Number(r.lng))?{lng:Number(r.lng)}:{})};
+return {id:r.sync_id,sid:r.sync_id,ok:1,sitio_id:r.sitio_id||null,eq:r.maquina,l:Number(r.litros),h:Number(r.horometro)||0,lote:r.lote||'',f:loc(r.created_at),img:local&&typeof local.img==='string'?local.img:'',...(r.lat!=null&&Number.isFinite(Number(r.lat))?{lat:Number(r.lat)}:{}),...(r.lng!=null&&Number.isFinite(Number(r.lng))?{lng:Number(r.lng)}:{})};
 });
 const vistos=new Set(copia.map(r=>r.sid));
 regs.filter(r=>!r.sid||!vistos.has(r.sid)).forEach(r=>copia.push({...r}));
