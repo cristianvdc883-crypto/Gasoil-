@@ -384,9 +384,9 @@ await bajarSitios();
 await bajarEquipos();
 await bajarMias();
 if(perfil.rol==='ADMIN'){await bajarPanel();await bajarStock()}
-}catch(e){errSync=' · ⚠ '+String(e&&e.message||'No se pudo sincronizar').slice(0,40)}
 render();renderEstado();
-}finally{
+}catch(e){errSync=' · ⚠ '+String(e&&e.message||'No se pudo sincronizar').slice(0,40);render();renderEstado()}
+finally{
 syncEnCurso=false;
 if(syncPendiente){syncPendiente=false;queueMicrotask(sync)}
 }
