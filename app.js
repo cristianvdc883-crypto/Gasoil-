@@ -203,7 +203,10 @@ const nuevas=[];
 for(const r of a){
 if(!r||typeof r!=='object'||Array.isArray(r))continue;
 const l=Number(r.l),eq=typeof r.eq==='string'?r.eq.trim():'',fecha=typeof r.f==='string'?r.f:'';
-if(!(Number.isFinite(l)&&l>0)||!eq||!/^\d{4}-\d{2}-\d{2}/.test(fecha)||!Number.isFinite(new Date(fecha).getTime()))continue;
+const partesFecha=/^(\d{4})-(\d{2})-(\d{2})/.exec(fecha);
+if(!(Number.isFinite(l)&&l>0)||!eq||!partesFecha||!Number.isFinite(new Date(fecha).getTime()))continue;
+const fechaUTC=new Date(Date.UTC(+partesFecha[1],+partesFecha[2]-1,+partesFecha[3]));
+if(fechaUTC.getUTCFullYear()!==+partesFecha[1]||fechaUTC.getUTCMonth()!==+partesFecha[2]-1||fechaUTC.getUTCDate()!==+partesFecha[3])continue;
 const id=r.id==null?'':String(r.id);
 if(id&&ids.has(id))continue;
 let sid=typeof r.sid==='string'&&r.sid.trim()?r.sid.trim():crypto.randomUUID();
