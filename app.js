@@ -213,7 +213,8 @@ let sid=typeof r.sid==='string'&&r.sid.trim()?r.sid.trim():crypto.randomUUID();
 // sync_id identifica una carga única: nunca generar otro ID para una carga ya conocida.
 if(sids.has(sid))continue;
 const h=Number(r.h),lat=r.lat==null||r.lat===''?NaN:Number(r.lat),lng=r.lng==null||r.lng===''?NaN:Number(r.lng);
-nuevas.push({id:r.id??Date.now()+nuevas.length,sid,ok:0,sitio_id:typeof r.sitio_id==='string'?r.sitio_id:null,eq,l,h:Number.isFinite(h)&&h>0?h:0,lote:typeof r.lote==='string'?r.lote:'',f:fecha.slice(0,16),img:typeof r.img==='string'&&r.img.startsWith('data:image/')?r.img:'',...(Number.isFinite(lat)?{lat}:{}),...(Number.isFinite(lng)?{lng}:{})});
+const coordenadasValidas=Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180;
+nuevas.push({id:r.id??Date.now()+nuevas.length,sid,ok:0,sitio_id:typeof r.sitio_id==='string'?r.sitio_id:null,eq,l,h:Number.isFinite(h)&&h>0?h:0,lote:typeof r.lote==='string'?r.lote:'',f:fecha.slice(0,16),img:typeof r.img==='string'&&r.img.startsWith('data:image/')?r.img:'',...(coordenadasValidas?{lat,lng}:{})});
 ids.add(id);sids.add(sid);
 }
 const anteriores=regs;regs=regs.concat(nuevas);
