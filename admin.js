@@ -58,7 +58,7 @@ if(a==='del'){
 if(!confirm('¿Borrar el campo "'+nSit(id)+'"? Se borran también sus equipos.'))return;
 const {error}=await sb.from('sitios').delete().eq('campo_id',perfil.campo_id).eq('id',id);
 if(error)return alert(error.code==='23503'?'No se puede borrar: ya tiene cargas.':error.message);
-await bajarSitios();bajarEquipos();return;
+await bajarSitios();await bajarEquipos();return;
 }
 const t=prompt(a==='mas'?'Litros que se cargan a la cisterna de '+nSit(id)+':':'Litros que hay AHORA en la cisterna de '+nSit(id)+':');
 const n=parseFloat((t||'').replace(',','.'));
@@ -73,7 +73,7 @@ $('addEq').onclick=async()=>{
 const n=$('nuevoEq').value.trim();if(!n||sinRed())return;
 const {error}=await sb.from('equipos').insert({campo_id:perfil.campo_id,nombre:n,sitio_id:$('eqSitio').value||null});
 if(error)return alert('No se pudo agregar: '+(error.code==='23505'?'ya existe.':error.message));
-$('nuevoEq').value='';bajarEquipos();
+$('nuevoEq').value='';await bajarEquipos();
 };
 $('listaEq').onclick=async e=>{
 const n=e.target.dataset.n,s=e.target.dataset.s;
