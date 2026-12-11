@@ -50,7 +50,7 @@ $('addSitio').onclick=async()=>{
 const n=$('nuevoSitio').value.trim();if(!n||sinRed())return;
 const {error}=await sb.from('sitios').insert({campo_id:perfil.campo_id,nombre:n});
 if(error)return alert('No se pudo agregar: '+(error.code==='23505'?'ya existe.':error.message));
-$('nuevoSitio').value='';await bajarSitios();bajarStock();
+$('nuevoSitio').value='';await bajarSitios();await bajarStock();
 };
 $('listaSitios').onclick=async e=>{
 const a=e.target.dataset.a,id=e.target.dataset.s;if(!a||sinRed())return;
@@ -67,7 +67,7 @@ const l=a==='mas'?n:n-(stock[id]||0);
 if(!l)return;
 const {error}=await sb.from('ingresos').insert({sitio_id:id,campo_id:perfil.campo_id,litros:l});
 if(error)return alert('No se pudo guardar: '+error.message);
-bajarStock();
+await bajarStock();
 };
 $('addEq').onclick=async()=>{
 const n=$('nuevoEq').value.trim();if(!n||sinRed())return;
@@ -137,7 +137,7 @@ $('listaIng').onclick=async e=>{
 const id=e.target.dataset.m;if(!id||sinRed()||!confirm('¿Borrar este movimiento? El stock se recalcula.'))return;
 const {data,error}=await sb.from('ingresos').delete().eq('campo_id',perfil.campo_id).eq('id',id).select('id');
 if(error||!data.length)return alert('No se pudo borrar: '+(error?error.message:'el servidor no borró nada (falta permiso).'));
-bajarStock();
+await bajarStock();
 };
 
 function pintarMiembros(){
