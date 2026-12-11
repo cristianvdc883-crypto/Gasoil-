@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),K='gasoil_v2';
-const SB_URL='https://wzozpqcsypdszueitpzo.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind6b3pwcWNzeXBkc3p1ZWl0cHpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIxODg0MzcsImV4cCI6MjEwNzc2NDQzN30.63xT-7SUAUdL4poVnemUFxSFBxBaVW7mRjgpMgZxBfk';
+const SB_URL='https://acicnivniuuroedhrrfb.supabase.co',SB_KEY='sb_publishable_vLkePUtINMfN9eY8NpvWgw_Fn_5RCFw';
 let sb=null;try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 let recup=/type=recovery/.test(location.hash);
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recup=true;show('nueva')}});
