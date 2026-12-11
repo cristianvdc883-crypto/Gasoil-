@@ -43,7 +43,7 @@ async function bajarStock(){
 const {data,error}=await sb.rpc('stock_sitios');
 if(error)return falla('stock',error);
 if(!Array.isArray(data))return falla('stock',new Error('respuesta inválida'));
-stock={};data.filter(x=>x&&typeof x==='object'&&x.sitio_id).forEach(x=>{const l=Number(x.litros);if(Number.isFinite(l))stock[x.sitio_id]=l});localStorage.setItem('stock',JSON.stringify(stock));pintarSitios();bajarIngresos();
+stock={};data.filter(x=>x&&typeof x==='object'&&x.sitio_id).forEach(x=>{const l=Number(x.litros);if(Number.isFinite(l))stock[x.sitio_id]=l});localStorage.setItem('stock',JSON.stringify(stock));pintarSitios();await bajarIngresos();
 }
 $('sitioSel').onchange=e=>{localStorage.setItem('sitio',e.target.value);pintarEq()};
 $('addSitio').onclick=async()=>{
