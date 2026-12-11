@@ -351,7 +351,7 @@ const m=Object.fromEntries(p.data.map(x=>[x.id,(x.nombre||(x.email||'').split('@
 remoto={filas:c.data.map(r=>({sid:r.sync_id,eq:r.maquina,l:+r.litros,h:+r.horometro||0,lote:r.lote||'',f:loc(r.created_at),quien:m[r.user_id]||'?',sitio:r.sitio_id})),miembros:p.data};
 localStorage.setItem('remoto',JSON.stringify(remoto));
 }
-async async function sync(){
+async function sync(){
 if(!sb||!perfil||!navigator.onLine||perfil.bloq)return renderEstado();
 if(syncEnCurso){syncPendiente=true;return}
 syncEnCurso=true;
