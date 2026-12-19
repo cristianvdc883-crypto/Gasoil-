@@ -47,5 +47,10 @@ Evaluar Cloudflare Workers Static Assets como destino (no crear una app nueva ni
 - Cloudflare Workers pricing: https://developers.cloudflare.com/workers/platform/pricing/
 - Cloudflare Self-Serve Subscription Agreement: https://www.cloudflare.com/terms-update/
 
+## Preparación agregada en esta rama
+- `wrangler.jsonc`: configura un proyecto separado llamado `gasoil-campo-staging` usando Workers Static Assets.
+- `scripts/prepare-cloudflare-assets.sh`: prepara un directorio temporal con 18 archivos públicos de ejecución. Excluye documentación interna, SQL, copias y notas.
+- No se añadió despliegue automático ni secretos. La configuración está separada de la rama principal.
+
 ## Estado actual
-No se creó proyecto Cloudflare, no se conectó GitHub a Cloudflare, no se desplegó ningún archivo, no se cambió Supabase, no se modificó main, no se alteró la app usada por los clientes y no se generó ningún costo.
+No se creó proyecto Cloudflare, no se conectó GitHub a Cloudflare, no se desplegó ningún archivo, no se cambió Supabase, no se modificó main, no se alteró la app usada por los clientes y no se generó ningún costo. Antes del primer despliegue se debe validar la configuración con Wrangler y resolver la condición contractual de pagos (confirmación escrita de Cloudflare o aprobación del plan Workers Paid).
