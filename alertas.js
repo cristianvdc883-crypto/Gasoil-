@@ -35,7 +35,7 @@ function alertasStock(){
     const d=c7>0?Math.floor(v/c7):null;
     if(v<0)out.push({c:'#c62828',t:`${s.nombre}: el stock figura en ${litros(v)}. Se cargó más gasoil del que se registró como ingreso: cargá los ingresos que faltan o usá Fijar stock en Datos con el nivel real.`});
     else if(v===0)out.push({c:'#c62828',t:`${s.nombre}: la cisterna está en 0 L.`});
-    else if(v<u)out.push({c:'#e65100',t:`${s.nombre}: quedan ${litros(v)}${d==null?'':d<1?', no alcanza ni para un día al ritmo de la última semana':', alcanza unos '+d+(d===1?' día':' días')+' al ritmo de la última semana'}.`});
+    else if(v<u)out.push({c:'#e65100',t:`${s.nombre}: quedan ${litros(v)}${d==null?'':d<1?'. Según el consumo promedio de los últimos 7 días, el stock disponible no alcanza para cubrir un día de trabajo. Se recomienda programar una reposición.':'. Según el consumo promedio de los últimos 7 días, el stock disponible alcanza para aproximadamente '+d+(d===1?' día de trabajo.':' días de trabajo.')}`});
   });
   return out;
 }
@@ -44,7 +44,7 @@ function pintar(){
   const card=document.querySelector('#v-resumen .card');
   if(!card)return;
   let box=$('alertasBox');
-  if(!box){box=document.createElement('div');box.id='alertasBox';card.insertBefore(box,card.firstChild)}
+  if(!box){box=document.createElement('div');box.id='alertasBox';(document.getElementById('dashboardAlerts')||card).appendChild(box)}
   const al=alertasStock().concat(alertasConsumo());
   box.innerHTML='<h3 style="margin-top:0">Alertas</h3>'
     +(al.length?al.map(a=>`<div class="row" style="border-left:4px solid ${a.c};padding-left:10px"><div style="font-size:14px">${esc(a.t)}</div></div>`).join(''):'<div class="st">Sin alertas: todo dentro de lo normal.</div>')
