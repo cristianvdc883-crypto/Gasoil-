@@ -304,7 +304,7 @@ aMsg('Ingresando…');
 try{
 const {data,error}=await lim(sb.auth.signInWithPassword({email:$('aMail').value.trim(),password:$('aPass').value}),12000);
 if(error){aMsg('Email o contraseña incorrectos. Si la conexión está limitada, revisá internet y volvé a tocar INGRESAR.');return}
-try{await iniciar(data.user)}catch(e){aMsg('No se pudo cargar tu perfil: '+(e.message||e)+'. Podés volver a tocar INGRESAR para reintentar.')}
+try{await lim(iniciar(data.user),15000)}catch(e){aMsg(e.message==='timeout'?'La sesión se inició, pero la conexión no permitió cargar tus datos. Revisá internet y volvé a tocar INGRESAR.':'No se pudo cargar tu perfil: '+(e.message||e)+'. Podés volver a tocar INGRESAR para reintentar.')}
 }catch(e){
 aMsg(e.message==='timeout'?'La conexión está lenta o limitada. No se pudo completar el ingreso. Revisá internet y volvé a tocar INGRESAR.':'No se pudo iniciar sesión. Revisá la conexión y volvé a tocar INGRESAR.');
 }finally{
