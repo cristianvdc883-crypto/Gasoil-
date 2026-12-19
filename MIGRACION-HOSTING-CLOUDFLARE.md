@@ -19,19 +19,22 @@ Evaluar Cloudflare Workers Static Assets como destino (no crear una app nueva ni
 - `app.js` usa `location.origin + location.pathname` en el restablecimiento de contraseña de Supabase. El nuevo origen deberá agregarse a Supabase Auth > URL Configuration > Redirect URLs antes de probar recuperación de contraseña.
 - No se debe asumir que la sesión/localStorage ni la instalación PWA se trasladan automáticamente al nuevo origen. Cada origen tiene su propio almacenamiento y service worker. Los usuarios deberán instalar la nueva dirección; los registros locales pendientes deben sincronizarse o exportarse/importarse antes de abandonar el origen viejo.
 
-## Condición comercial y pagos
+## Condición comercial, plan gratuito y pagos
 - GitHub Pages no es un alojamiento permitido para un sitio cuyo objetivo principal sea ofrecer un SaaS comercial, incluso con un plan GitHub pago; la migración sí resuelve esa incompatibilidad.
-- Cloudflare Self-Serve Subscription Agreement §2.2.1(h) prohíbe procesar o recopilar datos de tarjetas de crédito en una propiedad que reciba Free Services. La app actualmente deriva al checkout de Mercado Pago mediante `checkout_url` y no contiene campos propios para capturar números de tarjeta. Aun así, antes de producción hay que confirmar por escrito con Cloudflare que un checkout externo alojado por Mercado Pago no cae dentro de esa restricción; alternativa conservadora: Workers Paid (mínimo USD 5/mes), que requiere aprobación expresa del titular. No introducir formularios de tarjeta en la app.
-- El plan Workers Paid tiene mínimo publicado de USD 5/mes e incluye 10 millones de requests mensuales; los pedidos de assets estáticos son gratuitos e ilimitados. El consumo dinámico adicional puede generar cargos. Configurar límites/alertas de gasto antes de publicar.
+- Cloudflare Workers Free publica 100.000 requests diarios y hosting de assets estáticos, con límites de CPU y otros productos. Es adecuado para preparar y probar el staging sin contratar un plan pago; no se debe tratar como garantía de continuidad o SLA para el negocio. Revisar límites vigentes antes de cualquier uso real.
+- Cloudflare Self-Serve Subscription Agreement §2.2.1(h) prohíbe procesar o recopilar datos de tarjetas de crédito en cualquier propiedad web que reciba Free Services. La app redirige al checkout externo de Mercado Pago mediante `checkout_url` y no contiene campos propios para capturar números de tarjeta. No se habilitarán cobros ni se harán pruebas con tarjetas en el staging gratuito. Antes de comercializar cobros desde la nueva infraestructura, obtener confirmación escrita de Cloudflare sobre el checkout externo o evaluar Workers Paid (mínimo publicado USD 5/mes), que requiere autorización expresa del titular.
+- El plan Workers Paid incluye 10 millones de requests mensuales y 30 millones de CPU milliseconds; el consumo por encima de los límites puede generar cargos. No activarlo ni agregar método de pago sin aprobación expresa. Configurar alertas y límites antes de cualquier plan pago.
+- Dominio propio: se posterga hasta antes de iniciar una nueva etapa de ventas. Para pruebas se usa la URL temporal `workers.dev`.
 
 ## Secuencia de migración sin corte
-1. Confirmar cuenta Cloudflare del titular y plan elegido; no contratar ni activar plan pago sin aprobación expresa.
+1. El titular crea su propia cuenta Cloudflare en el plan gratuito, con su correo y contraseña; activar autenticación de dos factores. No compartir contraseñas ni códigos.
 2. Preparar el proyecto Workers Static Assets con solo los archivos de ejecución (no desplegar documentos internos, archivos SQL, borradores legales, backups ni notas).
 3. Publicar en URL de prueba de Cloudflare, sin modificar DNS ni GitHub Pages.
 4. Agregar URL de prueba y luego dominio final a Supabase Auth Redirect URLs (con autorización y comprobación previa; no cambiar otros ajustes).
 5. Probar: login existente, alta con invitación/código, restablecer contraseña, sesiones, roles ADMIN/maquinista, cargas online/offline, sincronización, stock/ingresos, panel, Excel, backup JSON, OCR, geolocalización opcional, pagos y retorno Mercado Pago, términos/privacidad y actualización PWA.
 6. Confirmar que no hay datos locales pendientes en la versión antigua; instruir reinstalación desde la URL nueva.
 7. Solo después de aprobación, decidir cambio de enlace/dominio. Mantener GitHub Pages y la URL antigua temporalmente como contingencia; no borrar ni despublicar durante la transición.
+8. Comprar dominio propio únicamente antes de abrir la nueva etapa comercial; no es necesario para el staging.
 
 ## Riesgos y controles
 - Cambio de origen rompe continuidad automática de localStorage, cookies y PWA instalada.
@@ -53,4 +56,4 @@ Evaluar Cloudflare Workers Static Assets como destino (no crear una app nueva ni
 - No se añadió despliegue automático ni secretos. La configuración está separada de la rama principal.
 
 ## Estado actual
-No se creó proyecto Cloudflare, no se conectó GitHub a Cloudflare, no se desplegó ningún archivo, no se cambió Supabase, no se modificó main, no se alteró la app usada por los clientes y no se generó ningún costo. Antes del primer despliegue se debe validar la configuración con Wrangler y resolver la condición contractual de pagos (confirmación escrita de Cloudflare o aprobación del plan Workers Paid).
+No se creó cuenta ni proyecto Cloudflare: requiere registro y aceptación de condiciones por parte del titular. No se conectó GitHub a Cloudflare, no se desplegó ningún archivo, no se cambió Supabase, no se modificó main, no se alteró la app usada por los clientes y no se generó ningún costo. Próximo paso: el titular crea la cuenta gratuita y comunica cuando vea el panel; continuar sin introducir tarjeta ni activar productos pagos. Antes del primer despliegue se debe validar la configuración con Wrangler y resolver la condición contractual de pagos (confirmación escrita de Cloudflare o aprobación del plan Workers Paid).
