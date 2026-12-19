@@ -204,10 +204,19 @@ if(navigator.onLine&&!perfil.bloq&&!localStorage.getItem('ocr_ok'))$('prep').cli
 }
 $('aIng').onclick=async()=>{
 if(!sb)return aMsg('No cargó el servidor. Abrí la app con señal.');
+const btn=$('aIng');
+if(btn.disabled)return;
+btn.disabled=true;
 aMsg('Ingresando…');
-const {data,error}=await sb.auth.signInWithPassword({email:$('aMail').value.trim(),password:$('aPass').value});
-if(error)return aMsg('Email o contraseña incorrectos (o sin señal).');
-try{await iniciar(data.user)}catch(e){aMsg('No se pudo cargar tu perfil: '+(e.message||e))}
+try{
+const {data,error}=await lim(sb.auth.signInWithPassword({email:$('aMail').value.trim(),password:$('aPass').value}),12000);
+if(error){aMsg('Email o contraseña incorrectos. Si la conexión está limitada, revisá internet y volvé a tocar INGRESAR.');return}
+try{await lim(iniciar(data.user),15000)}catch(e){aMsg(e.message==='timeout'?'La sesión se inició, pero la conexión no permitió cargar tus datos. Revisá internet y volvé a tocar INGRESAR.':'No se pudo cargar tu perfil: '+(e.message||e)+'. Podés volver a tocar INGRESAR para reintentar.')}
+}catch(e){
+aMsg(e.message==='timeout'?'La conexión está lenta o limitada. No se pudo completar el ingreso. Revisá internet y volvé a tocar INGRESAR.':'No se pudo iniciar sesión. Revisá la conexión y volvé a tocar INGRESAR.');
+}finally{
+btn.disabled=false;
+}
 };
 $('aReg').onclick=async()=>{
 if(!sb)return aMsg('No cargó el servidor. Abrí la app con señal.');
