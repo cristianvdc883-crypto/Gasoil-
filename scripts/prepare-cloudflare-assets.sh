@@ -10,7 +10,7 @@ mkdir -p "$OUT"
 for file in \
   index.html app.js admin.js plat.js cuenta.js instalar.js pago.js \
   alertas.js resumen.js reporte.js sw.js manifest.json \
-  icon-192.png icon-512.png xlsx.js términos.html privacidad.html
+  xlsx.js términos.html privacidad.html
 do
   if [ ! -f "$file" ]; then
     echo "Falta archivo requerido: $file" >&2
